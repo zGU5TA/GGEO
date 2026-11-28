@@ -269,6 +269,3 @@
 }
 .search-floating .flag-canvas { max-height: 100%; }
 .guess-list { margin-top: 0.25rem; }
-
-/* Rush com o painel junto ao teclado: "Pular" mais baixo para o painel ficar compacto */
-.search-panel.is-bottom #skip-btn { margin-top: 0.4rem; padding-block: 0.4rem; }

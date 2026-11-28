@@ -136,8 +136,10 @@ initFloatingSearch({
     panel: gameArea,
     input: guessInput,
     anchor: document.querySelector('.flag-container'),
-    placement: () => (playMode === 'rush' ? 'bottom' : 'top'),   // Rush: compacto junto ao teclado (a bandeira fica no alto)
-    getContext: () => (playMode === 'rush' && document.getElementById('message').textContent.trim())
+    // Rush: o tempo restante sempre à vista (o painel cobre os indicadores) e, ao lado, o aviso da última resposta
+    getContext: () => (playMode === 'rush'
+        ? [`${timeLeft.textContent}s`, document.getElementById('message').textContent.trim()].filter(Boolean).join(' · ')
+        : null)
         || [...document.querySelectorAll('.stats-container > div:not(.hidden)')].map((item) => item.textContent.replace(/\s+/g, ' ').trim()).join(' · '),
 });
 const goClassicBtn = document.getElementById('go-classic-btn');
