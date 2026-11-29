@@ -35,11 +35,12 @@ body {
     display: grid;
     gap: 1rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "route" "result" "guess" "globe" "guesses" "hints";
+    grid-template-areas: "route" "result" "globe" "hints" "guess" "guesses";   /* celular: rota, mapa, dicas, campo, palpites */
 }
 
 .route    { grid-area: route; }
 .guess-area { grid-area: guess; }
+.rotas-layout > .search-slot { grid-area: guess; }   /* o campo fica dentro de uma reserva (js/floating-search.js) */
 .globe-wrap { grid-area: globe; }
 .guesses  { grid-area: guesses; }
 .hints    { grid-area: hints; }
@@ -315,3 +316,13 @@ body {
     text-transform: uppercase;
     color: var(--muted);
 }
+
+/* Pesquisa flutuante: o globo continua quadrado, só encolhe se faltar espaço entre o painel e o teclado */
+.search-floating .globe-wrap { width: min(100%, var(--anchor-max-h, 33.75rem)); }
+
+/* Painel flutuante compacto: campo e botão na mesma linha; o aviso ocupa a linha de baixo */
+.guess-area.is-floating { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.5rem; align-items: start; }
+.guess-area.is-floating .search-bar,
+.guess-area.is-floating .status { grid-column: 1 / -1; margin: 0; }
+.guess-area.is-floating .status:empty { display: none; }
+.guess-area.is-floating .btn-primary { width: auto; margin: 0; }

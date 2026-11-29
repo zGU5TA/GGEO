@@ -18,6 +18,7 @@
 import { t, setText, getLang, initI18n, onLangChange } from '../../js/i18n.js';
 import { countryName, acceptedAnswers, normalize } from '../../js/country-names.js';
 import { createAutocomplete } from '../../js/autocomplete.js';
+import { initFloatingSearch } from '../../js/floating-search.js';
 import { playSound, initSoundToggle } from '../../js/sound.js';
 import { copyText, siteUrl, challengeUrl } from '../../js/share.js';
 import { openShareDialog } from '../../js/share-card.js';
@@ -54,6 +55,15 @@ const inputEl = $('country-input');
 const suggestionsEl = $('suggestions');
 const guessBtn = $('guess-btn');
 const statusEl = $('status');
+
+// No celular, o campo flutua no topo enquanto o teclado está aberto, com o globo visível logo abaixo
+// (ver js/floating-search.js). O painel mostra a rota para a pessoa não perder o contexto.
+initFloatingSearch({
+    panel: document.querySelector('.guess-area'),
+    input: inputEl,
+    anchor: document.querySelector('.globe-wrap'),
+    getContext: () => (ready ? `${nameOf[startId]} → ${nameOf[endId]}` : ''),
+});
 const routeEl = $('route');
 const guessesListEl = $('guesses-list');
 const legendEl = $('legend');
@@ -909,7 +919,10 @@ hintBtns.forEach((button, index) => {
 
 // ================= Eventos =================
 
-guessBtn.addEventListener('mousedown', (event) => event.preventDefault());   // o botão não tira o foco do campo
+// Os botões ao lado do campo e os controles do mapa não tiram o foco dele (o teclado e o painel continuam abertos).
+for (const button of [guessBtn, ...document.querySelectorAll('.map-controls button')]) {
+    button.addEventListener('mousedown', (event) => event.preventDefault());
+}
 guessBtn.addEventListener('click', () => { suggestions.close(); submitTyped(); });
 $('play-again-btn').addEventListener('click', () => { playSound('click'); startPractice(); });
 $('share-btn').addEventListener('click', shareResult);
