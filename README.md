@@ -51,6 +51,7 @@ GGEO/
 ├── index.html              página inicial (catálogo de jogos)
 ├── assets/                 favicon, logotipo do globo, imagem de prévia e bandeiras (flags/)
 ├── tools/make-logo.js      gera os SVGs do globo (node tools/make-logo.js)
+├── tools/check-urls.js     confere URLs canônicas, canonical, og:url, links internos e sitemap
 ├── tools/add-missing-map.py  acrescentou ao mapa os países que faltavam (uso único)
 ├── js/feedback.js          botão "Enviar feedback" (e-mail feedback@ggeo.io, via Cloudflare Email Routing)
 ├── sitemap.xml, robots.txt   para os buscadores
@@ -184,9 +185,11 @@ ar em **<https://ggeo.io>**, na Cloudflare, ligado a este repositório: cada
 **Outras hospedagens** (GitHub Pages, Cloudflare Pages…) também servem: é só
 apontar para a pasta raiz, sem comando de build.
 
-**Ao mudar de endereço**, troque as URLs absolutas de `og:url` e `og:image`
-nas três páginas (`index.html`, `games/flag/index.html`, `games/rotas/index.html`)
-e no `sitemap.xml`/`robots.txt`.
+**Ao mudar de endereço**, troque as URLs absolutas de `canonical`, `og:url` e
+`og:image` nas três páginas (`index.html`, `games/flag/index.html`,
+`games/rotas/index.html`), no `sitemap.xml`/`robots.txt` e a constante `SITE` de
+`tools/check-urls.js`. O endereço canônico é `https://ggeo.io` (sem `www`): o
+redirecionamento de `www` para ele é configurado na Cloudflare, não aqui.
 
 Não há segredos no projeto. As bandeiras ficam no próprio site
 (`assets/flags/`, SVG do projeto country-flags, proporção real de cada bandeira), sem depender de
@@ -194,7 +197,12 @@ serviços externos.
 
 ## Testes
 
-Ainda não há testes automatizados no repositório. A cada mudança, o fluxo foi
+`node tools/check-urls.js` (Node 18+, sem dependências) confere as URLs
+canônicas: canonical autorreferente, `og:url`, links internos sem `www`, `http:` ou
+`index.html`, e `sitemap.xml` igual ao conjunto de páginas. Termina com erro se algo
+estiver fora do padrão.
+
+Fora isso, não há testes automatizados no repositório. A cada mudança, o fluxo foi
 verificado com scripts de navegador (Playwright, **Google Chrome**) fora do
 repositório: abertura das páginas, navegação, tema, troca de idioma e nomes
 aceitos por idioma, desafio diário e Rush do Flag, desafio diário e treino do

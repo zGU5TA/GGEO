@@ -24,9 +24,25 @@ export async function copyText(text) {
     }
 }
 
+/**
+ * Põe um endereço no formato canônico do site: https://ggeo.io, sem "www" e sem
+ * "index.html" no fim. Só mexe em ggeo.io e www.ggeo.io; em localhost (testes)
+ * ou em qualquer outro endereço, o link continua apontando para onde a página está.
+ * Assim, mesmo quem abrir o jogo por um endereço antigo compartilha o link certo.
+ */
+function toCanonical(url) {
+    if (url.hostname === 'www.ggeo.io' || url.hostname === 'ggeo.io') {
+        url.protocol = 'https:';
+        url.hostname = 'ggeo.io';
+        url.port = '';
+    }
+    url.pathname = url.pathname.replace(/index\.html$/, '');
+    return url;
+}
+
 /** Endereço da página inicial (dois níveis acima de games/<jogo>/). */
 export function siteUrl() {
-    return new URL('../../', location.href).href;
+    return toCanonical(new URL('../../', location.href)).href;
 }
 
 /**
@@ -34,7 +50,7 @@ export function siteUrl() {
  * nenhum outro. Tudo vai na própria URL; não existe servidor nem conta.
  */
 export function challengeUrl(params) {
-    const url = new URL(location.href);
+    const url = toCanonical(new URL(location.href));
     url.search = '';
     url.hash = '';
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, String(value));
