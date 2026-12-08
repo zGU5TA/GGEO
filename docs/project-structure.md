@@ -7,14 +7,35 @@ mudanças futuras. Para o "como usar", veja o [README](../README.md).
 
 Páginas HTML não se chamam diretamente. Elas se ligam de duas formas:
 
-1. **Links** (`<a href="games/flag/index.html">`) levam de uma página a outra.
+1. **Links** (`<a href="/games/flag/">`) levam de uma página a outra.
 2. **Arquivos compartilhados**: cada página importa os mesmos CSS e JS, e é
    assim que todas ficam com a mesma cara e o mesmo tema.
 
-Os caminhos são **sempre relativos ao arquivo que os escreve**. De
-`games/flag/index.html`, `../../css/main.css` sobe duas pastas e entra em
-`css/`. Caminhos que começam com `/` não são usados, porque quebram quando o
-site fica numa subpasta (GitHub Pages de projeto).
+Os caminhos de **arquivos** (CSS, JS, imagens, dados) são **relativos ao
+arquivo que os escreve**. De `games/flag/index.html`, `../../css/main.css` sobe
+duas pastas e entra em `css/`.
+
+Os **links entre páginas** são a exceção: usam a URL canônica a partir da raiz
+(`/`, `/games/flag/`, `/games/rotas/`), nunca `index.html`. Isso evita um
+redirecionamento a cada clique e mantém tudo igual ao que o Google deve indexar.
+Consequência: o site precisa ficar na **raiz** de um domínio (como em ggeo.io); numa
+subpasta (GitHub Pages de projeto) esses links quebrariam.
+
+### URLs canônicas
+
+- Forma única: `https://ggeo.io/...`, com HTTPS, **sem `www`** e **sem
+  `index.html`**; páginas de jogo terminam em `/` (`https://ggeo.io/games/flag/`).
+- Cada página declara `<link rel="canonical">` apontando para si mesma, e
+  `og:url` e `sitemap.xml` repetem exatamente o mesmo endereço.
+- `js/games.js` guarda o caminho de cada jogo já na forma canônica.
+- Links de desafio e o endereço do site no texto compartilhado passam por
+  `toCanonical()` (`js/share.js`): mesmo que a pessoa abra o jogo por `www` ou
+  `index.html`, o link gerado sai canônico. Em `localhost` nada muda.
+- Os redirecionamentos (`/index.html` → `/`, `/games/flag/index.html` →
+  `/games/flag/`) são feitos pela própria Cloudflare Pages, com status 308. O
+  redirecionamento de `www` e de HTTP para HTTPS fica na configuração da
+  Cloudflare, fora do repositório.
+- `node tools/check-urls.js` confere tudo isso (veja README, seção Testes).
 
 ## Pastas
 

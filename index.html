@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title data-i18n="home.title">GGEO — Play the World</title>
     <meta name="description" data-i18n-attr="content:home.description" content="GGEO: jogos de geografia para testar o que você sabe sobre países, bandeiras e mapas.">
+    <!-- URL canônica: sempre https://ggeo.io, sem www e sem index.html. Cada página
+         aponta para si mesma. Veja docs/project-structure.md (URLs canônicas). -->
+    <link rel="canonical" href="https://ggeo.io/">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" href="favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
@@ -39,7 +42,7 @@
     <header class="site-header">
         <div class="page site-header__inner">
             <!-- Marca do globo + nome em texto (a marca é desenhada por CSS, veja .brand-mark). -->
-            <a class="wordmark" href="index.html" data-i18n-attr="aria-label:nav.homeAria" aria-label="GGEO, página inicial"><span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+            <a class="wordmark" href="/" data-i18n-attr="aria-label:nav.homeAria" aria-label="GGEO, página inicial"><span class="brand-mark" aria-hidden="true"></span>GGEO</a>
             <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Principal">
                 <a href="#jogos" data-i18n="nav.games">Jogos</a>
                 <a href="#sobre" data-i18n="nav.about">Sobre</a>

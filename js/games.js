@@ -11,7 +11,8 @@
  *   id          nome curto, igual ao da pasta em games/
  *   (nome e descrição do cartão ficam em i18n/<idioma>.json, nas chaves
  *    games.<id>.name e games.<id>.description; os nomes ainda são PROVISÓRIOS)
- *   path        caminho do jogo, relativo à raiz do site (sem "/" no começo)
+ *   path        caminho do jogo a partir da raiz do site: com "/" no começo e no fim,
+ *               igual à URL canônica (ex.: /games/flag/). Nada de index.html.
  *   status      "available" (jogável) ou "soon" (em breve)
  *   icon        SVG simples; usa currentColor, então acompanha o tema
  */
@@ -32,13 +33,13 @@ const ICON_ROUTE = `
 export const games = [
     {
         id: 'flag',
-        path: 'games/flag/index.html',
+        path: '/games/flag/',
         status: 'available',
         icon: ICON_FLAG,
     },
     {
         id: 'rotas',
-        path: 'games/rotas/index.html',
+        path: '/games/rotas/',
         status: 'available',
         icon: ICON_ROUTE,
     },
