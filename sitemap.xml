@@ -1,6 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ggeo.io/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://ggeo.io/games/flag/</loc><lastmod>2026-11-15</lastmod></url>
-  <url><loc>https://ggeo.io/games/rotas/</loc><lastmod>2026-11-15</lastmod></url>
+<!-- GERADO por tools/build.mjs: não edite aqui. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ggeo.io/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/games/flag/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/flag/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/pt/games/flag/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/flag/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/es/games/flag/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/flag/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/zh/games/flag/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/flag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/flag/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/games/rotas/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/rotas/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/pt/games/rotas/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/rotas/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/es/games/rotas/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/rotas/"/>
+  </url>
+  <url>
+    <loc>https://ggeo.io/zh/games/rotas/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ggeo.io/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/rotas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/rotas/"/>
+  </url>
 </urlset>

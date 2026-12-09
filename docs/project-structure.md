@@ -11,22 +11,28 @@ Páginas HTML não se chamam diretamente. Elas se ligam de duas formas:
 2. **Arquivos compartilhados**: cada página importa os mesmos CSS e JS, e é
    assim que todas ficam com a mesma cara e o mesmo tema.
 
-Os caminhos de **arquivos** (CSS, JS, imagens, dados) são **relativos ao
-arquivo que os escreve**. De `games/flag/index.html`, `../../css/main.css` sobe
-duas pastas e entra em `css/`.
-
-Os **links entre páginas** são a exceção: usam a URL canônica a partir da raiz
-(`/`, `/games/flag/`, `/games/rotas/`), nunca `index.html`. Isso evita um
-redirecionamento a cada clique e mantém tudo igual ao que o Google deve indexar.
+**Nas páginas HTML** (templates e gerados), todos os caminhos começam em `/`:
+arquivos (`/css/main.css`, `/js/lang.js`, `/games/flag/game.js`) e links entre
+páginas (`/`, `/games/flag/`, nunca `index.html`). A mesma página existe em
+`/games/flag/` e em `/pt/games/flag/`, então um caminho relativo (`../../css/…`)
+apontaria para lugares diferentes em cada uma. Links entre páginas assim também evitam
+um redirecionamento a cada clique e coincidem com o que o Google deve indexar.
 Consequência: o site precisa ficar na **raiz** de um domínio (como em ggeo.io); numa
-subpasta (GitHub Pages de projeto) esses links quebrariam.
+subpasta (GitHub Pages de projeto) esses caminhos quebrariam.
+
+**Dentro de CSS e JavaScript** nada muda: `url(...)` no CSS e `new URL('...', import.meta.url)`
+no JS são resolvidos a partir do próprio arquivo, e funcionam em qualquer URL de página.
 
 ### URLs canônicas
 
 - Forma única: `https://ggeo.io/...`, com HTTPS, **sem `www`** e **sem
   `index.html`**; páginas de jogo terminam em `/` (`https://ggeo.io/games/flag/`).
-- Cada página declara `<link rel="canonical">` apontando para si mesma, e
-  `og:url` e `sitemap.xml` repetem exatamente o mesmo endereço.
+- Cada página (em cada idioma) declara `<link rel="canonical">` apontando para si
+  mesma, e `og:url` e `sitemap.xml` repetem exatamente o mesmo endereço.
+- URLs por idioma: `/`, `/games/flag/`, `/games/rotas/` (inglês, padrão do site) e
+  as mesmas com o prefixo `/pt/`, `/es/` ou `/zh/`. Cada página lista todas as
+  versões em `<link rel="alternate" hreflang>` (`pt`, `en`, `es`, `zh-Hans` e
+  `x-default` = inglês) e o `sitemap.xml` repete as alternativas.
 - `js/games.js` guarda o caminho de cada jogo já na forma canônica.
 - Links de desafio e o endereço do site no texto compartilhado passam por
   `toCanonical()` (`js/share.js`): mesmo que a pessoa abra o jogo por `www` ou
@@ -76,12 +82,26 @@ outro: se dois jogos precisam da mesma coisa, ela sobe para `css/`, `js/` ou
 
 - Dicionários simples em `i18n/<codigo>.json` (chave → texto, com `{parametros}`).
   Sem biblioteca: são ~70 textos, e assim dá para entender e editar tudo.
-- O HTML guarda o texto em **português**, que aparece sem JavaScript e no
-  primeiro desenho. `js/lang.js` (script comum na `<head>`) decide o idioma
-  cedo; se não for português, a página fica escondida por instantes
-  (`i18n-loading`, com limite de 3 s) até os textos chegarem, para não piscar
-  em português.
-- O idioma vem de: escolha salva (`ggeo_lang`) → idioma do navegador → português.
+- **O idioma é da URL, e o HTML já chega traduzido.** `templates/*.html` guardam o
+  texto em português; `tools/build.mjs` gera uma página por idioma, trocando o
+  conteúdo dos elementos `data-i18n` (e dos atributos de `data-i18n-attr`) pelos
+  textos de `i18n/<idioma>.json`. Por isso quem está sem JavaScript, e o Google,
+  recebem o conteúdo pronto. Antes, o HTML era sempre em português e o JavaScript
+  trocava os textos; um rastreador que não completasse isso via chaves como
+  `games.flag.name`.
+- Se `i18n/<idioma>.json` não carregar no navegador, o HTML já traduzido fica como
+  está: `i18n.js` nunca escreve uma chave sem texto na página e o JS tenta de novo
+  uma vez. A página não fica mais escondida esperando os textos (a regra
+  `i18n-loading` foi removida).
+- Sem redirecionamento automático por idioma (o Google desaconselha, e quem abre um
+  link receberia outra página). Em vez disso, `js/lang-hint.js` sugere o idioma
+  salvo (`ggeo_lang`) ou, sem isso, o do navegador, com uma faixa fixa no canto e só
+  depois de uma interação (assim não entra no HTML que o Google desenha nem muda o
+  layout). Trocar no seletor é feito no lugar (o jogo continua) e atualiza o
+  endereço com `history.replaceState`.
+- `DEFAULT_LANG` (`pt`) continua sendo o idioma de REFERÊNCIA dos textos e dos
+  dados (`country-names.js` usa os nomes de `countries.json`, em português); o idioma
+  PADRÃO do site é outro conceito (`SITE_DEFAULT`, `en`: raiz e `x-default`).
 - O que o JS monta (cartões, mensagens do jogo, dica) é guardado como **dados**
   e redesenhado ao trocar o idioma, até no meio de uma rodada.
 - Nomes de países usam `Intl.DisplayNames` do navegador (cobre pt, en, es e zh
@@ -93,7 +113,7 @@ outro: se dois jogos precisam da mesma coisa, ela sobe para `css/`, `js/` ou
   aponta para dois países.
 - Mandarim: só escrita simplificada; pinyin e caracteres tradicionais não são aceitos.
 - O nome "Flag" e o slogan "Play the World" não são traduzidos de propósito.
-- Fica em aberto: o `<noscript>` continua só em português.
+- O aviso para quem está sem JavaScript nas páginas de jogo (`noscript.game`) é traduzido; a home e o catálogo não precisam dele (são HTML completo).
 
 ### Estrutura e fonte compartilhadas pelos jogos
 
@@ -199,8 +219,12 @@ ligados no JS com `addEventListener`.
 
 ### Catálogo
 
-`js/games.js` é a única lista de jogos. A home desenha os cartões a partir
-dela, então adicionar um jogo não exige mexer em `index.html`.
+`js/games.js` é a única lista de jogos. O build desenha os cartões da home em HTML
+(um por jogo, em cada idioma, com links `/pt/games/flag/` etc.) a partir dela, então
+adicionar um jogo não exige mexer nos templates. No navegador, `catalog.js` só refaz
+os cartões ao trocar o idioma, e **não** na carga: se os textos não chegassem,
+trocaria o HTML bom por chaves soltas. O desenho do cartão existe em dois lugares
+(`catalog.js` e `catalogBlock` em `tools/build.mjs`); ao mudar um, mude o outro.
 
 ## Dados salvos no navegador (`localStorage`)
 

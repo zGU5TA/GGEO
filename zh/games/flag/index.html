@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<!-- ARQUIVO GERADO por tools/build.mjs a partir de templates/flag.html. Não edite aqui: edite o template e rode "node tools/build.mjs". -->
+<html lang="zh-Hans" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="flag.title">国旗问答 — 猜猜这是哪个国家 | GGEO</title>
+    <meta name="description" data-i18n-attr="content:flag.description" content="在线免费玩国旗问答！测试你对世界各国国旗的了解，识别国家，挑战每日和不限次数的地理游戏。">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#000000">
+
+    <!-- URL canônica, versões em outros idiomas e prévia ao compartilhar (gerados por tools/build.mjs).
+         As URLs são sempre https://ggeo.io, sem www e sem index.html. -->
+    <link rel="canonical" href="https://ggeo.io/zh/games/flag/">
+    <link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/flag/">
+    <link rel="alternate" hreflang="en" href="https://ggeo.io/games/flag/">
+    <link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/flag/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/flag/">
+    <link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/flag/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GGEO">
+    <meta property="og:title" content="国旗问答 — 猜猜这是哪个国家 | GGEO">
+    <meta property="og:description" content="在线免费玩国旗问答！测试你对世界各国国旗的了解，识别国家，挑战每日和不限次数的地理游戏。">
+    <meta property="og:url" content="https://ggeo.io/zh/games/flag/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:image" content="https://ggeo.io/assets/og-image.png?v=2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ggeo.io/assets/og-image.png?v=2">
+    <!-- Idioma escolhido antes de desenhar a página. Veja js/lang.js -->
+    <script src="/js/lang.js"></script>
+    <!-- Tamanho da fonte (preferência única dos jogos). Veja js/font.js -->
+    <script src="/js/font.js"></script>
+    <!-- Tema aplicado antes de desenhar a página (evita piscar). Veja js/theme.js -->
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/game-shell.css">
+    <link rel="stylesheet" href="/games/flag/style.css">
+</head>
+<body>
+    <noscript><p class="noscript-note" data-i18n="noscript.game">此游戏需要 JavaScript 才能运行。请在浏览器中启用 JavaScript 后再玩。</p></noscript>
+
+    <div class="container">
+        <!-- BARRA DO TOPO: voltar e nome do jogo ao lado dos botões -->
+        <div class="topbar">
+            <div class="topbar-title">
+                <a class="back-platform" href="/zh/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+                <h1>Flag</h1>
+            </div>
+        <div class="top-controls">
+            <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="语言"></select></div>
+            <button class="icon-btn" id="theme-toggle" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button>
+            <button class="icon-btn" id="settings-btn" data-i18n-attr="title:settings.title; aria-label:settings.title" title="设置" aria-label="设置"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#settings"/></svg></button>
+        </div>
+        </div>
+
+        <!-- MODAL DE CONFIGURAÇÕES -->
+        <div id="settings-modal" class="settings-modal">
+            <label for="font-size-select" data-i18n="settings.fontSize">字体大小：</label>
+            <select id="font-size-select" data-font-select>
+                <option value="small" data-i18n="settings.font.small">小</option>
+                <option value="medium" data-i18n="settings.font.medium" selected>中</option>
+                <option value="large" data-i18n="settings.font.large">大</option>
+                <option value="xlarge" data-i18n="settings.font.xlarge">特大</option>
+            </select>
+            <label class="check-row"><input type="checkbox" data-sound-toggle checked> <span data-i18n="settings.sound">音效</span></label>
+        </div>
+
+        <!-- MENU INICIAL -->
+        <div id="menu-screen" class="hidden">
+            <p class="subtitle" data-i18n="flag.subtitle">[ 国旗猜谜游戏 ]</p>
+
+            <!-- Modos: Desafio diário (padrão), Clássico e Rush -->
+            <div class="mode-tabs" role="group" data-i18n-attr="aria-label:flag.mode" aria-label="游戏模式">
+                <button type="button" class="mode-tab" data-mode="classic" aria-pressed="true" data-i18n="flag.mode.classic">练习</button>
+                <button type="button" class="mode-tab" data-mode="rush" aria-pressed="false" data-i18n="flag.mode.rush">冲刺</button>
+            </div>
+            <p id="mode-desc" class="mode-desc" data-i18n="flag.classic.desc">练习：随机国旗，不限回合。每次猜测会显示颜色相同的部分。每面国旗有 7 次机会。</p>
+            <div id="challenge-banner" class="challenge-banner hidden">
+                <p id="challenge-text"></p>
+                <button type="button" class="secondary-btn" id="challenge-drop-btn" data-i18n="flag.challenge.drop">不挑战，直接玩</button>
+            </div>
+            <button type="button" class="secondary-btn" id="menu-daily-btn" data-i18n="flag.daily.view">查看今天的结果</button>
+
+            <div class="menu-section" id="region-section">
+                <label for="continent-select" data-i18n="flag.region">地区：</label>
+                <select id="continent-select">
+                    <option value="all" data-i18n="flag.region.all">🌐 全世界</option>
+                    <option value="Americas" data-i18n="flag.region.Americas">🌎 美洲</option>
+                    <option value="Europe" data-i18n="flag.region.Europe">🇪🇺 欧洲</option>
+                    <option value="Asia" data-i18n="flag.region.Asia">🌏 亚洲</option>
+                    <option value="Africa" data-i18n="flag.region.Africa">🌍 非洲</option>
+                    <option value="Oceania" data-i18n="flag.region.Oceania">🇦🇺 大洋洲</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" id="start-btn" data-i18n="flag.start">开始游戏</button>
+            <div id="menu-message" class="message"></div>
+        </div>
+
+        <!-- TELA DO JOGO -->
+        <div id="game-screen">
+            <div class="stats-container">
+                <div><span id="stat1-label" data-i18n="flag.score">连胜：</span> <span id="score">0</span></div>
+                <div><span id="stat2-label" data-i18n="flag.record">纪录：</span> <span id="record">0</span></div>
+                <div id="stat-time" class="hidden"><span data-i18n="flag.stat.time">时间：</span> <span id="time-left">60</span></div>
+            </div>
+
+            <div id="timer-container" class="timer-bar-container">
+                <div id="timer-bar" class="timer-bar"></div>
+            </div>
+
+            <div class="flag-container">
+                <span id="loader" class="loader">Carregando bandeira...</span>
+                <img id="flag-img" src="" data-i18n-attr="alt:flag.flagAlt" alt="神秘国旗" style="display: none;">
+                <canvas id="flag-canvas" class="flag-canvas" role="img" data-i18n-attr="aria-label:flag.flagAlt" aria-label="神秘国旗"></canvas>
+            </div>
+
+            <button class="secondary-btn" id="hint-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bulb"/></svg><span data-i18n="flag.hintButton">显示提示</span></button>
+            <div id="hint-box" class="hint-box" aria-live="polite"></div>
+
+            <div id="game-area">
+                <div class="input-group">
+                    <div class="combo">
+                        <input type="text" id="guess-input" data-i18n-attr="placeholder:flag.placeholder; aria-label:flag.placeholder" placeholder="输入国家名称..." aria-label="输入国家名称..." autocomplete="off" autocapitalize="off" spellcheck="false">
+                        <ul id="suggestions" class="suggestions hidden"></ul>
+                    </div>
+                    <button class="btn-primary" id="guess-btn" style="width: auto; margin-top:0;" data-i18n="flag.send">提交</button>
+                </div>
+                <button class="secondary-btn hidden" id="skip-btn" data-i18n="flag.skip">跳过</button>
+            </div>
+
+            <div id="message" class="message" role="status" aria-live="polite"></div>
+            <button class="btn-primary" id="next-btn" data-i18n="flag.next">下一面国旗</button>
+
+            <!-- Fim do Desafio diário / do Rush -->
+            <section id="end-panel" class="end-panel hidden" aria-live="polite">
+                <h2 id="end-title" class="end-title"></h2>
+                <p id="end-text" class="end-text"></p>
+                <p id="end-extra" class="end-extra"></p>
+                <button class="btn-primary hidden" id="end-again-btn" data-i18n="flag.rush.playAgain">再玩一次</button>
+                <button class="btn-primary hidden" id="go-classic-btn" data-i18n="flag.go.classic">玩练习模式</button>
+                <button class="btn-primary hidden" id="go-rush-btn" data-i18n="flag.go.rush">玩 Rush</button>
+                <button class="secondary-btn" id="share-btn" data-i18n="share.button">分享结果</button>
+                <button class="secondary-btn hidden" id="share-image-btn" data-i18n="share.image">分享图片</button>
+                <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+            </section>
+
+            <p id="reveal-caption" class="reveal-caption" data-i18n="flag.reveal.caption">每次猜测都会显示国旗中颜色相同的部分。</p>
+            <ol id="guess-list" class="guess-list" aria-label="Palpites"></ol>
+
+            <button class="back-menu-btn" id="back-btn" data-i18n="flag.backToMenu">← 返回菜单</button>
+        </div>
+
+        <p class="game-feedback"><a class="feedback-link" data-feedback data-i18n="feedback.link">发送反馈</a></p>
+    </div>
+
+    <script type="module" src="/js/feedback.js"></script>
+    <script type="module" src="/games/flag/game.js"></script>
+    <script src="/js/lang-hint.js" defer></script>
+</body>
+</html>

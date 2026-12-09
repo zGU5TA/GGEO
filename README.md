@@ -13,10 +13,13 @@
 
 Plataforma de jogos de geografia. Os jogos são gratuitos, rodam no navegador
 (computador, tablet e celular) e vivem todos neste repositório. Disponível em
-português, inglês, espanhol e mandarim (o idioma é escolhido pelo navegador).
+português, inglês, espanhol e mandarim: cada idioma tem as suas próprias páginas e
+endereços (`/` em inglês, `/pt/`, `/es/`, `/zh/`).
 
-Feito só com **HTML, CSS e JavaScript puro**: sem framework, sem build, sem
-backend. Qualquer hospedagem de arquivos estáticos serve.
+Feito só com **HTML, CSS e JavaScript puro**: sem framework e sem backend.
+Um script Node pequeno e sem dependências (`tools/build.mjs`) gera o HTML de cada
+idioma a partir de `templates/`, para os buscadores receberem o conteúdo pronto;
+os arquivos gerados ficam no Git, então qualquer hospedagem de arquivos estáticos serve.
 
 ## Jogos
 
@@ -48,13 +51,15 @@ VS Code (botão direito em `index.html` → *Open with Live Server*).
 
 ```text
 GGEO/
-├── index.html              página inicial (catálogo de jogos)
+├── templates/              PÁGINAS-FONTE (home, flag, rotas), com os textos em português
+├── index.html, pt/, es/, zh/, games/*/index.html   páginas GERADAS por idioma (não edite)
 ├── assets/                 favicon, logotipo do globo, imagem de prévia e bandeiras (flags/)
 ├── tools/make-logo.js      gera os SVGs do globo (node tools/make-logo.js)
-├── tools/check-urls.js     confere URLs canônicas, canonical, og:url, links internos e sitemap
+├── tools/build.mjs         gera as páginas por idioma e o sitemap.xml (node tools/build.mjs)
+├── tools/check-urls.js     confere URLs, idiomas, canonical, hreflang, links, textos e sitemap
 ├── tools/add-missing-map.py  acrescentou ao mapa os países que faltavam (uso único)
 ├── js/feedback.js          botão "Enviar feedback" (e-mail feedback@ggeo.io, via Cloudflare Email Routing)
-├── sitemap.xml, robots.txt   para os buscadores
+├── sitemap.xml (gerado), robots.txt   para os buscadores
 ├── wrangler.jsonc          configuração da publicação na Cloudflare
 ├── .assetsignore           o que NÃO vai ao ar na Cloudflare (docs, tools…)
 ├── css/
@@ -67,8 +72,9 @@ GGEO/
 │   ├── sound.js            efeitos sonoros (e o liga/desliga) compartilhados pelos jogos
 │   ├── autocomplete.js     sugestões de países enquanto digita (Flag e Rotas)
 │   ├── share.js            copiar o resultado para compartilhar (Flag e Rotas)
-│   ├── lang.js             escolhe o idioma antes da página aparecer
-│   ├── i18n.js             carrega os textos e troca o idioma
+│   ├── lang.js             lista de idiomas e idioma da URL (também lida pelo build)
+│   ├── lang-hint.js        sugestão discreta "Ver em português" (nunca redireciona)
+│   ├── i18n.js             carrega os textos do JS e troca o idioma no lugar
 │   ├── country-names.js    nomes de países/capitais por idioma e validação das respostas
 │   ├── games.js            LISTA dos jogos do catálogo
 │   ├── catalog.js          desenha os cartões a partir da lista
@@ -85,7 +91,7 @@ GGEO/
 │   └── world-map.json      contornos dos países para o globo (Rotas)
 ├── games/
 │   ├── flag/               um jogo = uma pasta independente
-│   │   ├── index.html
+│   │   ├── index.html      (gerado; a fonte é templates/flag.html)
 │   │   ├── style.css
 │   │   └── game.js
 │   └── rotas/              idem
@@ -107,25 +113,38 @@ O tema escuro está em `:root`; o claro sobrescreve só o que difere em
 
 ### Adicionar um jogo
 
-1. Crie `games/<id>/index.html` (copie a estrutura de `games/flag/`).
-2. Na `<head>`, importe o que é compartilhado (o `lang.js` vem antes do `theme.js`):
+1. Crie a pasta `games/<id>/` só com o `style.css` e o `game.js` do jogo, e a
+   página-fonte `templates/<id>.html` (copie `templates/flag.html`). **Não crie
+   `games/<id>/index.html`: ele é gerado.**
+2. Na `<head>` do template, importe o que é compartilhado, **com caminhos que
+   começam em `/`** (a página será gerada em `/games/<id>/`, `/pt/games/<id>/`…):
    ```html
-   <script src="../../js/lang.js"></script>
-   <script src="../../js/font.js"></script>
-   <script src="../../js/theme.js"></script>
-   <link rel="stylesheet" href="../../css/main.css">
-   <link rel="stylesheet" href="../../css/game-shell.css">
+   <script src="/js/lang.js"></script>
+   <script src="/js/font.js"></script>
+   <script src="/js/theme.js"></script>
+   <link rel="stylesheet" href="/css/main.css">
+   <link rel="stylesheet" href="/css/game-shell.css">
+   <link rel="stylesheet" href="/games/<id>/style.css">
+   <script type="module" src="/games/<id>/game.js"></script>
    ```
-   Os botões do topo (idioma, tema, ⚙️ com tamanho da fonte e sons) são os
-   mesmos do Flag: copie o bloco `top-controls` e o `settings-modal` do
-   `games/flag/index.html`. Sons: `import { playSound } from '../../js/sound.js'`;
+   O template também precisa de `<title data-i18n="...">` e
+   `<meta name="description" data-i18n-attr="content:...">` (veja os de
+   `templates/flag.html`), do marcador `<!--@seo-->` (canonical, hreflang e prévia)
+   e do link de voltar com `data-localize` (`<a href="/" data-localize>`).
+   Os botões do topo (idioma, tema, ⚙️) são os mesmos do Flag: copie o bloco
+   `top-controls` e o `settings-modal`. Sons: `import { playSound } from '../../js/sound.js'`;
    sugestões ao digitar: `createAutocomplete` de `js/autocomplete.js`.
-3. Acrescente um item em `js/games.js` com `status: 'available'`.
-4. Acrescente `games.<id>.name` e `games.<id>.description` em cada arquivo de `i18n/`.
+3. Acrescente um item em `js/games.js` com `status: 'available'` e `path: '/games/<id>/'`.
+4. Acrescente `games.<id>.name`, `games.<id>.description`, o título e a descrição
+   da página (como `flag.title` e `flag.description`) em **todos** os arquivos de `i18n/`.
+5. Em `tools/build.mjs`, acrescente a página na lista `PAGES` e, em
+   `tools/check-urls.js`, o caminho na lista de páginas esperadas.
+6. Rode `node tools/build.mjs` e depois `node tools/check-urls.js`; envie os arquivos gerados.
 
-A home mostra o novo cartão sozinha. Use `../../` para chegar à raiz a partir
-de `games/<id>/` e **nunca** caminhos que começam com `/`: eles quebram quando o
-site é publicado numa subpasta (como no GitHub Pages).
+A home ganha o novo cartão (e o sitemap, a nova página) ao rodar o build. Arquivos
+(CSS, JS, imagens) em páginas e templates sempre com caminho a partir da raiz (`/css/...`):
+a mesma página existe em `/games/flag/` e em `/pt/games/flag/`, então caminhos
+relativos quebrariam. Isso exige o site na **raiz** de um domínio (não numa subpasta).
 
 ### Idiomas
 
@@ -133,15 +152,20 @@ O site tem um seletor de idioma (🌐) ao lado do botão de tema, na home, e no
 topo do jogo Flag, junto do botão de configurações. Cada idioma aparece com o
 próprio nome: **Português**, **English**, **Español**, **中文** (mandarim simplificado).
 
-- **Primeira visita:** o site usa o idioma do navegador, se for um dos
-  suportados, e senão o português. Para desligar isso e começar sempre em
-  português, mude a função de escolha em `js/lang.js`.
-- **Escolha salva** em `localStorage` (`ggeo_lang`) e vale para todas as páginas.
-- Textos ficam em `i18n/<codigo>.json`; o português é a referência e serve de
-  reserva se faltar uma chave em outro idioma.
-- Nos HTMLs, o texto escrito é o português padrão; elementos com
-  `data-i18n="chave"` (ou `data-i18n-attr="placeholder:chave"`) são traduzidos.
-  No JavaScript use `t('chave', { parametro })` de `js/i18n.js`.
+- **O idioma vem da URL:** `/` é inglês (padrão do site e `x-default`), `/pt/`
+  português, `/es/` espanhol, `/zh/` mandarim. Cada página existe nos quatro
+  idiomas, já em HTML traduzido, ligadas por `hreflang`.
+- **Nada redireciona sozinho.** Se o idioma salvo (ou o do navegador) for outro,
+  aparece uma sugestão discreta ("Ver em português") depois que a pessoa mexe na
+  página; o "×" a dispensa e o navegador lembra.
+- **Escolha salva** em `localStorage` (`ggeo_lang`), feita pelo seletor (que troca
+  o idioma no lugar, sem perder o jogo, e atualiza o endereço) ou ao seguir a sugestão.
+- Textos ficam em `i18n/<codigo>.json`, todos com as MESMAS chaves (o build para se
+  faltar alguma). O português é a referência.
+- Em `templates/*.html`, o texto escrito é o português; elementos com
+  `data-i18n="chave"` (só texto dentro) ou `data-i18n-attr="placeholder:chave"` são
+  traduzidos pelo build **e** pelo navegador ao trocar de idioma. No JavaScript use
+  `t('chave', { parametro })` de `js/i18n.js`.
 - **Países:** o nome vem do próprio navegador (`Intl.DisplayNames`), sem lista
   manual. As capitais ficam em `capitals` no `countries.json` (em português,
   inglês, espanhol e chinês).
@@ -156,10 +180,13 @@ próprio nome: **Português**, **English**, **Español**, **中文** (mandarim s
 **Adicionar um idioma (o mandarim foi feito assim):**
 
 1. Copie `i18n/en.json` para `i18n/<codigo>.json` e traduza os valores (não as chaves).
-2. Em `js/lang.js`, acrescente na lista `{ code: 'zh', name: '中文', tag: 'zh-Hans' }`.
-3. Em `data/countries.json`, acrescente o idioma em `capitals` de cada país (sem
+2. Em `js/lang.js`, acrescente uma linha na lista `LANGUAGES`, com o prefixo da URL:
+   `{ code: 'zh', name: '中文', tag: 'zh-Hans', prefix: '/zh', hreflang: 'zh-Hans', ogLocale: 'zh_CN' }`.
+3. Em `js/lang-hint.js`, acrescente o texto da sugestão do idioma (em `TEXT`).
+4. Em `data/countries.json`, acrescente o idioma em `capitals` de cada país (sem
    isso a dica mostra a capital em português) e, se quiser, apelidos em
    `aliasesByLang`.
+5. Rode `node tools/build.mjs` e `node tools/check-urls.js`; envie os arquivos gerados.
 
 ### Corrigir ou acrescentar países
 
@@ -172,24 +199,32 @@ português, sem acento e em minúsculas) e `aliasesByLang` (o mesmo para `en`,
 
 ## Publicação
 
-O site é só uma pasta de arquivos: não há etapa de build. Hoje ele está no
-ar em **<https://ggeo.io>**, na Cloudflare, ligado a este repositório: cada
+O site é uma pasta de arquivos estáticos; **a Cloudflare não roda build**: as
+páginas geradas são commitadas. Hoje ele está no ar em **<https://ggeo.io>**, na Cloudflare, ligado a este repositório: cada
 `git push` na branch `main` publica sozinho em um ou dois minutos.
 
 **Cloudflare (como está hoje)**
 
 - `wrangler.jsonc` diz que o projeto é um site estático servido da raiz, e o
-  `.assetsignore` deixa de fora o que não deve ir ao ar (`docs`, `tools`, `README`).
+  `.assetsignore` deixa de fora o que não deve ir ao ar (`docs`, `tools`, `templates`, `README`).
 - Domínio: aba *Domains* / *Custom domains* do projeto, com `ggeo.io` e `www.ggeo.io`.
 
-**Outras hospedagens** (GitHub Pages, Cloudflare Pages…) também servem: é só
-apontar para a pasta raiz, sem comando de build.
+**Fluxo de uma mudança em páginas ou textos**
 
-**Ao mudar de endereço**, troque as URLs absolutas de `canonical`, `og:url` e
-`og:image` nas três páginas (`index.html`, `games/flag/index.html`,
-`games/rotas/index.html`), no `sitemap.xml`/`robots.txt` e a constante `SITE` de
-`tools/check-urls.js`. O endereço canônico é `https://ggeo.io` (sem `www`): o
-redirecionamento de `www` para ele é configurado na Cloudflare, não aqui.
+1. Edite `templates/*.html`, `i18n/*.json`, `js/games.js` ou `js/lang.js`.
+2. `node tools/build.mjs` (gera as páginas por idioma e o `sitemap.xml`).
+3. `node tools/check-urls.js` (precisa terminar com `OK`).
+4. Commit com os arquivos gerados junto: `index.html`, `pt/`, `es/`, `zh/`,
+   `games/*/index.html` e `sitemap.xml`. **Não edite os gerados à mão**: o
+   verificador reprova e o próximo build apaga a mudança.
+
+**Outras hospedagens** (GitHub Pages, Cloudflare Pages…) também servem, desde que o
+site fique na **raiz** de um domínio e `/pt/` abra `pt/index.html`.
+
+**Ao mudar de endereço**, troque a constante `SITE` de `tools/build.mjs` e de
+`tools/check-urls.js`, o `robots.txt` e rode o build. O endereço canônico é
+`https://ggeo.io` (sem `www`): o redirecionamento de `www` para ele é configurado
+na Cloudflare, não aqui.
 
 Não há segredos no projeto. As bandeiras ficam no próprio site
 (`assets/flags/`, SVG do projeto country-flags, proporção real de cada bandeira), sem depender de
@@ -197,10 +232,14 @@ serviços externos.
 
 ## Testes
 
-`node tools/check-urls.js` (Node 18+, sem dependências) confere as URLs
-canônicas: canonical autorreferente, `og:url`, links internos sem `www`, `http:` ou
-`index.html`, e `sitemap.xml` igual ao conjunto de páginas. Termina com erro se algo
-estiver fora do padrão.
+`node tools/check-urls.js` (Node 18+, sem dependências) confere, nas 12 páginas
+(3 páginas × 4 idiomas): páginas geradas em dia com `templates/` e `i18n/`, um só
+`<title>`, descrição e `<h1>` (sem repetir entre páginas), `<html lang>`, canonical
+autorreferente, `og:url`, `hreflang` completo e recíproco, links internos no idioma
+da própria página e sem `www`, `http:` ou `index.html`, caminhos de arquivo a partir
+da raiz, nenhuma chave de tradução solta no HTML e `sitemap.xml` com as alternativas
+de idioma. Termina com erro se algo estiver fora do padrão. `node tools/build.mjs
+--check` confere só se os arquivos gerados estão atualizados.
 
 Fora isso, não há testes automatizados no repositório. A cada mudança, o fluxo foi
 verificado com scripts de navegador (Playwright, **Google Chrome**) fora do
@@ -217,6 +256,5 @@ Decisões de produto são suas:
 
 - Escolher o nome definitivo do Flag e do Rotas.
 - Recorde separado por dificuldade no Flag (hoje é só por região).
-- Páginas por idioma (`/en/`, `/es/`, `/zh/`) para os buscadores.
 - Um futuro Rotas com oceanos.
 - Só depois: contas, ranking, apoio voluntário.

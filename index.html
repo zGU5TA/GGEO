@@ -1,28 +1,36 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<!-- ARQUIVO GERADO por tools/build.mjs a partir de templates/home.html. Não edite aqui: edite o template e rode "node tools/build.mjs". -->
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="home.title">GGEO — Play the World</title>
-    <meta name="description" data-i18n-attr="content:home.description" content="GGEO: jogos de geografia para testar o que você sabe sobre países, bandeiras e mapas.">
-    <!-- URL canônica: sempre https://ggeo.io, sem www e sem index.html. Cada página
-         aponta para si mesma. Veja docs/project-structure.md (URLs canônicas). -->
-    <link rel="canonical" href="https://ggeo.io/">
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <title data-i18n="home.title">GGEO — Free Geography Games | Play the World</title>
+    <meta name="description" data-i18n-attr="content:home.description" content="Play free geography games online. Test your knowledge of world flags, countries and maps with fun daily challenges and geography quizzes.">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
     <meta name="theme-color" content="#000000">
 
-    <!-- Prévia ao compartilhar o link (WhatsApp, Discord, redes sociais). As URLs
-         precisam ser completas; o domínio definitivo é https://ggeo.io/. -->
+    <!-- URL canônica, versões em outros idiomas e prévia ao compartilhar (gerados por tools/build.mjs).
+         As URLs são sempre https://ggeo.io, sem www e sem index.html. -->
+    <link rel="canonical" href="https://ggeo.io/">
+    <link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/">
+    <link rel="alternate" hreflang="en" href="https://ggeo.io/">
+    <link rel="alternate" hreflang="es" href="https://ggeo.io/es/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/">
+    <link rel="alternate" hreflang="x-default" href="https://ggeo.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="GGEO">
-    <meta property="og:title" content="GGEO — Play the World">
-    <meta property="og:description" content="Geography games: test what you know about countries, flags and maps. / Jogos de geografia para testar o que você sabe sobre países, bandeiras e mapas.">
+    <meta property="og:title" content="GGEO — Free Geography Games | Play the World">
+    <meta property="og:description" content="Play free geography games online. Test your knowledge of world flags, countries and maps with fun daily challenges and geography quizzes.">
     <meta property="og:url" content="https://ggeo.io/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:locale:alternate" content="zh_CN">
     <meta property="og:image" content="https://ggeo.io/assets/og-image.png?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -30,24 +38,24 @@
     <meta name="twitter:image" content="https://ggeo.io/assets/og-image.png?v=2">
 
     <!-- Idioma escolhido antes de desenhar a página. Veja js/lang.js -->
-    <script src="js/lang.js"></script>
+    <script src="/js/lang.js"></script>
     <!-- Tema aplicado antes de desenhar a página (evita piscar). Veja js/theme.js -->
-    <script src="js/theme.js"></script>
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/components.css">
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/components.css">
 </head>
 <body>
-    <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Skip to content</a>
 
     <header class="site-header">
         <div class="page site-header__inner">
             <!-- Marca do globo + nome em texto (a marca é desenhada por CSS, veja .brand-mark). -->
-            <a class="wordmark" href="/" data-i18n-attr="aria-label:nav.homeAria" aria-label="GGEO, página inicial"><span class="brand-mark" aria-hidden="true"></span>GGEO</a>
-            <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Principal">
-                <a href="#jogos" data-i18n="nav.games">Jogos</a>
-                <a href="#sobre" data-i18n="nav.about">Sobre</a>
-                <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="Idioma"></select></div>
-                <button class="icon-btn" type="button" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"/></svg></button>
+            <a class="wordmark" href="/" data-path="/" data-i18n-attr="aria-label:nav.homeAria" aria-label="GGEO, home page"><span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+            <nav class="nav" data-i18n-attr="aria-label:nav.main" aria-label="Main">
+                <a href="#jogos" data-i18n="nav.games">Games</a>
+                <a href="#sobre" data-i18n="nav.about">About</a>
+                <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="Language"></select></div>
+                <button class="icon-btn" type="button" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button>
             </nav>
         </div>
     </header>
@@ -56,8 +64,8 @@
         <section class="page hero">
             <div class="hero__copy">
                 <h1 data-i18n="home.heroTitle">Play the World.</h1>
-                <p data-i18n="home.heroText">Jogos de geografia para testar o que você sabe sobre países, bandeiras e mapas, e descobrir lugares novos.</p>
-                <a class="btn btn-primary" href="#jogos" data-i18n="home.seeGames">Ver jogos</a>
+                <p data-i18n="home.heroText">Geography games to test what you know about countries, flags and maps, and to discover new places.</p>
+                <a class="btn btn-primary" href="#jogos" data-i18n="home.seeGames">See games</a>
             </div>
 
             <!-- Globo 3D decorativo, desenhado por js/globe.js (escondido de leitores de tela).
@@ -70,25 +78,35 @@
                     <circle class="hero__bezel-ticks hero__bezel-major" cx="50" cy="50" r="48.2" pathLength="360" />
                 </svg>
                 <canvas class="hero__globe" data-globe aria-hidden="true"></canvas>
-                <button class="icon-btn hero__motion" type="button" data-globe-toggle hidden aria-pressed="true" data-i18n-attr="aria-label:globe.rotate; title:globe.rotate" aria-label="Girar o globo" title="Girar o globo"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pause"/></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="assets/icons.svg#play"/></svg></button>
-                <noscript><img class="hero__fallback" src="assets/logo-globe.svg" alt="" width="600" height="600"></noscript>
+                <button class="icon-btn hero__motion" type="button" data-globe-toggle hidden aria-pressed="true" data-i18n-attr="aria-label:globe.rotate; title:globe.rotate" aria-label="Rotate the globe" title="Rotate the globe"><svg class="icon icon--pause" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#pause"/></svg><svg class="icon icon--play" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#play"/></svg></button>
+                <noscript><img class="hero__fallback" src="/assets/logo-globe.svg" alt="" width="600" height="600"></noscript>
             </div>
         </section>
 
         <section class="page section" id="jogos" aria-labelledby="jogos-titulo">
-            <h2 id="jogos-titulo" data-i18n="home.gamesTitle">Jogos</h2>
+            <h2 id="jogos-titulo" data-i18n="home.gamesTitle">Games</h2>
             <div id="catalog" class="catalog">
-                <noscript>Ative o JavaScript para ver a lista de jogos.</noscript>
+<article class="game-card" data-game="flag"><div class="game-card__icon">
+<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor"
+     stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+  <path d="M5 21V3"/><path d="M5 4h14l-3.5 4.5L19 13H5"/>
+</svg></div><div class="game-card__body"><h3 class="game-card__title">Flag</h3><p class="game-card__text">See the flag and work out which country it belongs to before time runs out.</p></div><div class="game-card__footer"><span class="badge badge--available">Available</span><a class="btn btn-primary" href="/games/flag/" data-path="/games/flag/" aria-label="Play Flag">Play</a></div></article>
+                <article class="game-card" data-game="rotas"><div class="game-card__icon">
+<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor"
+     stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+  <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/>
+  <path d="M8 18.5h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>
+</svg></div><div class="game-card__body"><h3 class="game-card__title">Routes</h3><p class="game-card__text">Find the path between two countries, passing through their neighbors on the map.</p></div><div class="game-card__footer"><span class="badge badge--available">Available</span><a class="btn btn-primary" href="/games/rotas/" data-path="/games/rotas/" aria-label="Play Routes">Play</a></div></article>
             </div>
         </section>
 
         <section class="page section about" id="sobre" aria-labelledby="sobre-titulo">
-            <h2 id="sobre-titulo" data-i18n="home.aboutTitle">Sobre a GGEO</h2>
-            <p data-i18n="home.aboutText">A GGEO reúne jogos de geografia em um só lugar. Cada jogo é independente, mas todos compartilham a mesma identidade e funcionam no computador, no tablet e no celular.</p>
+            <h2 id="sobre-titulo" data-i18n="home.aboutTitle">About GGEO</h2>
+            <p data-i18n="home.aboutText">GGEO brings geography games together in one place. Each game is independent, but they all share the same identity and work on computers, tablets and phones.</p>
             <ul>
-                <li data-i18n="home.about1">Os jogos principais são gratuitos.</li>
-                <li data-i18n="home.about2">A ideia é manter a experiência sem anúncios intrusivos.</li>
-                <li data-i18n="home.about3">A plataforma está no começo: novos jogos virão aos poucos.</li>
+                <li data-i18n="home.about1">The main games are free.</li>
+                <li data-i18n="home.about2">The goal is to keep the experience free of intrusive ads.</li>
+                <li data-i18n="home.about3">The platform is just getting started: new games will arrive over time.</li>
             </ul>
         </section>
     </main>
@@ -96,12 +114,14 @@
     <footer class="site-footer">
         <div class="page site-footer__row">
             <span data-i18n="footer.tagline">GGEO — Play the World.</span>
-            <span class="site-footer__feedback"><a class="feedback-link" data-feedback data-i18n="feedback.link">Enviar feedback</a></span>
+            <span class="site-footer__feedback"><a class="feedback-link" data-feedback data-i18n="feedback.link">Send feedback</a></span>
         </div>
+        <div class="page site-footer__langs-row"><nav class="site-footer__langs" aria-label="Language"><a href="/pt/" hreflang="pt" lang="pt-BR">Português</a> <a href="/" hreflang="en" lang="en" aria-current="page">English</a> <a href="/es/" hreflang="es" lang="es">Español</a> <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav></div>
     </footer>
 
-    <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/feedback.js"></script>
-    <script type="module" src="js/globe.js"></script>
+    <script type="module" src="/js/main.js"></script>
+    <script src="/js/lang-hint.js" defer></script>
+    <script type="module" src="/js/feedback.js"></script>
+    <script type="module" src="/js/globe.js"></script>
 </body>
 </html>

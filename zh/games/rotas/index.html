@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- ARQUIVO GERADO por tools/build.mjs a partir de templates/rotas.html. Não edite aqui: edite o template e rode "node tools/build.mjs". -->
+<html lang="zh-Hans" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="rotas.pageTitle">地理路线 — 连接各国 | GGEO</title>
+    <meta name="description" data-i18n-attr="content:rotas.description" content="用路线游戏测试你的世界地理知识。沿着陆地边界连接各个国家，通过互动地理挑战探索世界。">
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <meta name="theme-color" content="#000000">
+
+    <!-- URL canônica, versões em outros idiomas e prévia ao compartilhar (gerados por tools/build.mjs).
+         As URLs são sempre https://ggeo.io, sem www e sem index.html. -->
+    <link rel="canonical" href="https://ggeo.io/zh/games/rotas/">
+    <link rel="alternate" hreflang="pt" href="https://ggeo.io/pt/games/rotas/">
+    <link rel="alternate" hreflang="en" href="https://ggeo.io/games/rotas/">
+    <link rel="alternate" hreflang="es" href="https://ggeo.io/es/games/rotas/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://ggeo.io/zh/games/rotas/">
+    <link rel="alternate" hreflang="x-default" href="https://ggeo.io/games/rotas/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GGEO">
+    <meta property="og:title" content="地理路线 — 连接各国 | GGEO">
+    <meta property="og:description" content="用路线游戏测试你的世界地理知识。沿着陆地边界连接各个国家，通过互动地理挑战探索世界。">
+    <meta property="og:url" content="https://ggeo.io/zh/games/rotas/">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:locale:alternate" content="pt_BR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta property="og:locale:alternate" content="es_ES">
+    <meta property="og:image" content="https://ggeo.io/assets/og-image.png?v=2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ggeo.io/assets/og-image.png?v=2">
+    <!-- Idioma, fonte e tema são aplicados antes de desenhar a página. Veja js/lang.js, js/font.js e js/theme.js -->
+    <script src="/js/lang.js"></script>
+    <script src="/js/font.js"></script>
+    <script src="/js/theme.js"></script>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/game-shell.css">
+    <link rel="stylesheet" href="/games/rotas/style.css">
+    <!-- d3 (globo 3D), guardado no próprio repositório: js/vendor/. Roda antes de game.js. -->
+    <script defer src="/js/vendor/d3.min.js"></script>
+    <script type="module" src="/js/feedback.js"></script>
+    <script type="module" src="/games/rotas/game.js"></script>
+</head>
+<body>
+
+    <main class="container rotas">
+        <!-- BARRA DO TOPO: voltar, nome do jogo e descrição ao lado dos botões -->
+        <div class="topbar">
+            <div class="topbar-title">
+                <a class="back-platform" href="/zh/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+                <h1 data-i18n="rotas.title">路线</h1>
+                <p class="subtitle" data-i18n="rotas.subtitle">[ 国家路线游戏 ]</p>
+            </div>
+        <div class="top-controls">
+            <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="语言"></select></div>
+            <button class="icon-btn" id="theme-toggle" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button>
+            <button class="icon-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-modal" data-i18n-attr="title:settings.title; aria-label:settings.title" title="设置" aria-label="设置"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#settings"/></svg></button>
+        </div>
+        </div>
+
+        <!-- CONFIGURAÇÕES -->
+        <div id="settings-modal" class="settings-modal">
+            <label for="font-size-select" data-i18n="settings.fontSize">字体大小：</label>
+            <select id="font-size-select" data-font-select>
+                <option value="small" data-i18n="settings.font.small">小</option>
+                <option value="medium" data-i18n="settings.font.medium" selected>中</option>
+                <option value="large" data-i18n="settings.font.large">大</option>
+                <option value="xlarge" data-i18n="settings.font.xlarge">特大</option>
+            </select>
+            <label class="check-row"><input type="checkbox" data-sound-toggle checked> <span data-i18n="settings.sound">音效</span></label>
+        </div>
+
+        <div class="rotas-layout">
+            <!-- Origem e destino -->
+            <p id="route" class="route" aria-live="polite" data-i18n="rotas.loading">正在加载地图和边界...</p>
+
+            <!-- Campo de palpite com sugestões -->
+            <div class="guess-area">
+                <div class="combo">
+                    <input type="text" id="country-input" autocomplete="off" autocapitalize="off" spellcheck="false" disabled
+                        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions"
+                        data-i18n-attr="placeholder:rotas.placeholder; aria-label:rotas.placeholder"
+                        placeholder="输入国家..." aria-label="输入国家...">
+                    <ul id="suggestions" class="suggestions hidden" role="listbox"></ul>
+                </div>
+                <button class="btn-primary" id="guess-btn" disabled>…</button>
+                <p id="status" class="status" role="status"></p>
+            </div>
+
+            <!-- Palpites anteriores -->
+            <section class="guesses" aria-labelledby="guesses-title">
+                <h2 id="guesses-title" class="section-title" data-i18n="rotas.guessesTitle">之前的猜测：</h2>
+                <ul id="legend" class="legend" aria-hidden="true"></ul>
+                <ol id="guesses-list" class="guesses-list"></ol>
+            </section>
+
+            <!-- Dicas em sequência: cada uma libera a próxima -->
+            <section class="hints" aria-labelledby="hints-title">
+                <h2 id="hints-title" class="section-title">…</h2>
+                <button class="hint-btn" id="hint-1-btn" data-i18n="rotas.hint1">+ 显示相邻国家</button>
+                <button class="hint-btn" id="hint-2-btn" data-i18n="rotas.hint2" disabled>+ 显示所有轮廓</button>
+                <button class="hint-btn" id="hint-3-btn" data-i18n="rotas.hint3" disabled>+ 显示首字</button>
+                <p id="hint-3-note" class="hint-note hidden" data-i18n="rotas.hint3Note">点击或将鼠标移到国家上，可查看它的首字。</p>
+            </section>
+
+            <!-- Resultado: ocupa o lugar da busca, dos palpites e das dicas quando a rodada acaba -->
+            <section id="result" class="result hidden" aria-labelledby="result-title">
+                <h2 id="result-title">…</h2>
+                <p id="result-text" class="result-text hidden"></p>
+                <dl id="result-stats" class="result-stats"></dl>
+                <ul id="result-marks" class="result-marks" aria-hidden="true"></ul>
+                <div id="your-route-block">
+                    <p class="ideal-label" data-i18n="rotas.res.yourRoute">你的路线：</p>
+                    <p id="your-route" class="ideal-route"></p>
+                </div>
+                <p class="ideal-label" data-i18n="rotas.idealRoute">最短路线之一：</p>
+                <p id="ideal-route" class="ideal-route"></p>
+                <p class="hint-note" data-i18n="rotas.res.mapHint">探索地图：将鼠标移到国家上或点击国家即可查看名称。</p>
+                <button class="btn-primary" id="play-again-btn" data-i18n="rotas.playAgain">再玩一次</button>
+                <button class="secondary-btn" id="share-btn" data-i18n="rotas.res.share">分享结果</button>
+                <button class="secondary-btn" id="share-image-btn" data-i18n="share.image">分享图片</button>
+                <p id="share-status" class="status" role="status"></p>
+            </section>
+
+            <!-- Globo -->
+            <div class="globe-wrap">
+                <div id="map" class="map" role="img" data-i18n-attr="aria-label:rotas.mapLabel" aria-label="地球仪。拖动可旋转。"></div>
+                <div id="tooltip" class="tooltip hidden" role="presentation"></div>
+                <div class="map-controls">
+                    <button id="zoom-in-btn" data-i18n-attr="aria-label:rotas.zoomIn; title:rotas.zoomIn" aria-label="放大" title="放大">+</button>
+                    <button id="zoom-out-btn" data-i18n-attr="aria-label:rotas.zoomOut; title:rotas.zoomOut" aria-label="缩小" title="缩小">−</button>
+                    <button id="center-map-btn" data-i18n-attr="aria-label:rotas.center; title:rotas.center" aria-label="居中地图" title="居中地图"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#recenter"/></svg></button>
+                </div>
+            </div>
+        </div>
+
+        <p class="game-feedback"><a class="feedback-link" data-feedback data-i18n="feedback.link">发送反馈</a></p>
+
+        <noscript><p class="noscript-note" data-i18n="noscript.game">此游戏需要 JavaScript 才能运行。请在浏览器中启用 JavaScript 后再玩。</p></noscript>
+    </main>
+
+    <script src="/js/lang-hint.js" defer></script>
+</body>
+</html>

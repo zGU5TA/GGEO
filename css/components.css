@@ -527,3 +527,23 @@ main {
     justify-content: space-between;
     gap: 0.5rem 1rem;
 }
+
+/* ---------- Links de idioma no rodapé (HTML puro: valem sem JavaScript) ---------- */
+
+.site-footer__langs-row { margin-top: 0.75rem; }
+
+.site-footer__langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+.site-footer__langs a {
+    color: var(--muted);
+    text-underline-offset: 0.2em;
+}
+
+.site-footer__langs a:hover,
+.site-footer__langs a[aria-current="page"] {
+    color: var(--fg);
+}

@@ -9,15 +9,22 @@
  * No HTML, marque o elemento com a chave:
  *     <h2 data-i18n="home.aboutTitle">Sobre a GGEO</h2>
  *     <input data-i18n-attr="placeholder:flag.placeholder; aria-label:flag.placeholder">
- * O texto escrito dentro do HTML é o PORTUGUÊS padrão (serve para quem está sem
- * JavaScript e para o primeiro desenho da página).
+ * O texto escrito em templates/*.html é o PORTUGUÊS de referência. O
+ * tools/build.mjs gera, a partir dele, o HTML de cada idioma já traduzido (é o
+ * que o Google e quem está sem JavaScript recebem). Aqui no navegador, estas
+ * funções só cuidam do que muda DEPOIS: a troca de idioma pelo seletor e os
+ * textos montados em JavaScript.
  *
  * No JavaScript:
  *     t('flag.correct', { name: 'Brasil' })   // texto traduzido com parâmetros
  *     setText(elemento, 'flag.next')           // coloca o texto e acompanha trocas de idioma
  *     onLangChange(() => ...)                  // refaça aqui o que foi montado em JS
  *
- * Precisa de js/lang.js carregado antes, no <head> (ele escolhe o idioma).
+ * Precisa de js/lang.js carregado antes, no <head> (ele lê o idioma da URL).
+ *
+ * Regra de ouro: um texto que NÃO foi encontrado nunca aparece na tela como
+ * chave ("games.flag.name"). No HTML, o texto já gerado continua como está; no
+ * JavaScript, t() devolve a chave só para o erro ficar visível a quem desenvolve.
  */
 
 const boot = window.GGEO_LANG;
@@ -59,10 +66,15 @@ function loadDictionary(code) {
     return dictionaryCache.get(code);
 }
 
+/** Texto bruto de uma chave (idioma atual, depois o de referência) ou undefined. */
+function lookup(key) {
+    const text = dictionary[key];
+    return text !== undefined ? text : fallbackDictionary[key];
+}
+
 /** Texto traduzido. Se a chave não existir em lugar nenhum, devolve a própria chave. */
 export function t(key, params) {
-    let text = dictionary[key];
-    if (text === undefined) text = fallbackDictionary[key];
+    let text = lookup(key);
     if (text === undefined) return key;
     if (params) {
         text = text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? params[name] : match));
@@ -81,13 +93,16 @@ export function setText(element, key) {
 
 /** Traduz tudo que estiver marcado com data-i18n / data-i18n-attr dentro de `root`. */
 export function applyTranslations(root = document) {
+    // Chave sem texto: deixa o que já está no HTML (nunca escreve a chave na página).
     for (const element of root.querySelectorAll('[data-i18n]')) {
-        element.textContent = t(element.dataset.i18n);
+        const text = lookup(element.dataset.i18n);
+        if (text !== undefined) element.textContent = text;
     }
     for (const element of root.querySelectorAll('[data-i18n-attr]')) {
         for (const pair of element.dataset.i18nAttr.split(';')) {
             const [attribute, key] = pair.split(':').map(part => part.trim());
-            if (attribute && key) element.setAttribute(attribute, t(key));
+            const text = key ? lookup(key) : undefined;
+            if (attribute && text !== undefined) element.setAttribute(attribute, text);
         }
     }
 }
@@ -102,9 +117,25 @@ function updateThemeLabels() {
     }
 }
 
-/** Atualiza o que não é texto simples: <html lang>, seletores de idioma e botão de tema. */
+/** Endereço de uma página (caminho sem prefixo, ex.: /games/flag/) no idioma atual. */
+export function localPath(basePath, code = currentLang) {
+    return boot.pathFor(code, basePath);
+}
+
+/**
+ * Os links entre páginas do site vêm do HTML já no idioma da página e guardam o
+ * caminho sem prefixo em data-path. Ao trocar o idioma, apontam para o novo.
+ */
+function updateLinks() {
+    for (const link of document.querySelectorAll('a[data-path]')) {
+        link.setAttribute('href', localPath(link.dataset.path));
+    }
+}
+
+/** Atualiza o que não é texto simples: <html lang>, seletores de idioma, links e botão de tema. */
 function updateDocument() {
     document.documentElement.setAttribute('lang', langTag());
+    updateLinks();
     for (const select of document.querySelectorAll('[data-lang-select]')) {
         if (select.options.length === 0) {
             for (const language of LANGUAGES) {
@@ -148,6 +179,14 @@ export async function setLang(code, { persist = true } = {}) {
     }
     applyTranslations();
     updateDocument();
+    if (persist) {
+        // A troca é feita no lugar (o jogo em andamento não se perde). O endereço
+        // acompanha o idioma: se a página for recarregada ou compartilhada, vem
+        // a versão certa. replaceState não cria entrada no histórico.
+        try {
+            history.replaceState(history.state, '', localPath(boot.basePath) + location.search + location.hash);
+        } catch (error) { /* sem histórico: o endereço fica como está */ }
+    }
     for (const callback of listeners) callback(code);
     return true;
 }
@@ -169,14 +208,13 @@ export async function initI18n() {
         }
     });
 
-    try {
-        let ok = await setLang(currentLang, { persist: false });
-        if (!ok && currentLang !== DEFAULT_LANG) {
-            currentLang = DEFAULT_LANG; // não conseguiu o idioma pedido: volta ao padrão
-            ok = await setLang(DEFAULT_LANG, { persist: false });
-        }
-        if (!ok) updateDocument();
-    } finally {
-        document.documentElement.classList.remove('i18n-loading');
+    // O HTML já veio no idioma da URL; aqui só se carregam os textos usados pelo
+    // JavaScript. Se falhar, tenta mais uma vez e, persistindo, deixa o HTML como
+    // está (trocar para outro idioma só deixaria a página misturada).
+    let ok = await setLang(currentLang, { persist: false });
+    if (!ok) {
+        await new Promise(resolve => setTimeout(resolve, 800));
+        ok = await setLang(currentLang, { persist: false });
     }
+    if (!ok) updateDocument();
 }

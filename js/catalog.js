@@ -2,9 +2,13 @@
  * Monta os cartões do catálogo de jogos dentro de um elemento da página.
  * Textos entram com textContent (nunca como HTML); só o ícone, que vem
  * do nosso próprio games.js, entra como SVG.
+ *
+ * A página inicial já vem com estes cartões prontos em HTML (gerados por
+ * tools/build.mjs com o MESMO desenho; se mudar um, mude o outro). Este código
+ * só os refaz quando a pessoa troca o idioma, para ajustar textos e links.
  */
 
-import { t } from './i18n.js';
+import { t, localPath } from './i18n.js';
 
 function createElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -38,7 +42,8 @@ function createCard(game) {
     let action;
     if (available) {
         action = createElement('a', 'btn btn-primary', t('catalog.play'));
-        action.href = game.path;
+        action.href = localPath(game.path);
+        action.dataset.path = game.path; // para o link acompanhar uma troca de idioma
         action.setAttribute('aria-label', t('catalog.playAria', { name: t(`games.${game.id}.name`) }));
     } else {
         action = createElement('span', 'btn', t('catalog.soon'));

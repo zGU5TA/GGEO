@@ -102,12 +102,6 @@ body {
     display: none !important;
 }
 
-/* Quem usa outro idioma que não o português fica sem ver a página por um
-   instante, até js/i18n.js trocar os textos (veja js/lang.js). */
-html.i18n-loading body {
-    visibility: hidden;
-}
-
 /* ---------- Marca do globo (assets/logo-mark.svg) ---------- */
 /* O desenho é o mesmo do favicon, usado como máscara: a cor segue o laranja do tema
    (#FF7700 no escuro, #C4761D no claro). Decorativa: o nome "GGEO" fica em texto ao lado. */
@@ -215,4 +209,59 @@ html.i18n-loading body {
 .feedback-address {
     color: var(--muted);
     user-select: all;
+}
+
+/* ---------- Sugestão de idioma (js/lang-hint.js) ---------- */
+/* Faixa pequena e fixa no canto: não empurra o layout (nada de CLS) e só aparece
+   depois que a pessoa interage com a página. Cantos retos, como o resto do site. */
+
+.lang-hint {
+    position: fixed;
+    left: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.5rem 0.5rem 0.5rem 0.9rem;
+    background: var(--surface-2);
+    color: var(--fg);
+    border: 1px solid var(--border-control);
+    font-size: 0.9rem;
+}
+
+.lang-hint a {
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+}
+
+.lang-hint button {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.lang-hint a:focus-visible,
+.lang-hint button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Aviso para quem está sem JavaScript ---------- */
+
+.noscript-note {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--fg);
+    text-align: center;
 }
