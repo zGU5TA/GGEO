@@ -9,7 +9,7 @@
   "theme.toLight": "Mudar para o tema claro",
   "theme.toDark": "Mudar para o tema escuro",
   "home.title": "GGEO — Jogos de Geografia Grátis | Jogue o Mundo",
-  "home.description": "Jogue jogos de geografia grátis online. Teste seus conhecimentos sobre bandeiras, países e mapas do mundo com desafios diários e quizzes de geografia.",
+  "home.description": "Jogos de geografia grátis online: adivinhe bandeiras, conecte países e jogue desafios diários. Disponível em português, inglês, espanhol e chinês.",
   "home.heroText": "Jogos de geografia para testar o que você sabe sobre países, bandeiras e mapas, e descobrir lugares novos.",
   "home.seeGames": "Ver jogos",
   "footer.tagline": "GGEO — Jogue o mundo.",
@@ -36,7 +36,7 @@
   "continent.Africa": "África",
   "continent.Oceania": "Oceania",
   "flag.title": "Quiz de Bandeiras — Adivinhe o País | GGEO",
-  "flag.description": "Jogue um quiz de bandeiras grátis online! Teste seus conhecimentos sobre as bandeiras do mundo, descubra os países e desafie-se com jogos de geografia diários e ilimitados.",
+  "flag.description": "Jogo e quiz de bandeiras grátis: descubra o país de uma bandeira escondida em 7 palpites. Desafio diário, treino sem limite e Rush de 1 minuto.",
   "flag.subtitle": "[ Jogo de Adivinhação de Bandeiras ]",
   "settings.title": "Configurações",
   "settings.fontSize": "Tamanho da Fonte:",
@@ -78,7 +78,7 @@
   "flag.noCountries": "Não há países suficientes.",
   "flag.loadError": "Não foi possível carregar a lista de países. Recarregue a página.",
   "rotas.pageTitle": "Rotas de Geografia — Conecte Países | GGEO",
-  "rotas.description": "Teste seus conhecimentos de geografia mundial com um jogo de rotas. Conecte países pelas fronteiras e explore o mundo em desafios interativos de geografia.",
+  "rotas.description": "Jogo de geografia grátis: ligue dois países passando pelos vizinhos no mapa. Valem fronteiras terrestres e pontes. 3 dicas, desafio diário e de amigo.",
   "rotas.title": "Rotas",
   "rotas.loading": "Carregando mapa e fronteiras...",
   "rotas.loadError": "Não foi possível carregar o mapa. Recarregue a página.",
@@ -271,5 +271,6 @@
   "rotas.help.friend.desc": "Compartilhe uma rota por link e veja se seu amigo consegue.",
   "rotas.help.faq.free.q": "O Rotas é gratuito?",
   "rotas.help.faq.count.q": "Quantos países existem no jogo?",
-  "rotas.help.faq.count.a": "198."
+  "rotas.help.faq.count.a": "198.",
+  "seo.imageAlt": "GGEO: o slogan “Play the World.” ao lado de um globo desenhado com quadradinhos laranja, com os nomes dos jogos Flag e Rotas."
 }

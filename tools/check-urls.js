@@ -145,6 +145,48 @@ for (const [pagePath, file] of pages) {
         if (url && !url.startsWith(SITE + '/')) fail(file, `imagem de prévia fora de ${SITE}: ${url}`);
     }
 
+    // Metadados sociais e dados estruturados (Etapa 3)
+    const unesc = (t) => (t || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const metaContent = (key, value) => [...html.matchAll(new RegExp(`<meta\\b[^>]*\\s${key}\\s*=\\s*"${value}"[^>]*>`, 'gi'))].map((m) => unesc(attr(m[0], 'content')));
+    const metaOne = (key, value) => {
+        const found = metaContent(key, value);
+        if (found.length !== 1 || !found[0]) { fail(file, `esperado 1 <meta ${key}="${value}"> preenchido, encontrado ${found.length}`); return null; }
+        return found[0];
+    };
+    const desc = unesc(descriptions[0]);
+    const maxDesc = lang.code === 'zh' ? 80 : 160;
+    if (desc.length > maxDesc) fail(file, `meta description com ${desc.length} caracteres (máximo ${maxDesc}): o Google corta o excesso`);
+    const title = unesc(titles[0]);
+    if (metaOne('property', 'og:title') !== title) fail(file, 'og:title diferente do <title>');
+    if (metaOne('property', 'og:description') !== desc) fail(file, 'og:description diferente da meta description');
+    if (metaOne('name', 'twitter:title') !== title) fail(file, 'twitter:title diferente do <title>');
+    if (metaOne('name', 'twitter:description') !== desc) fail(file, 'twitter:description diferente da meta description');
+    const imageAlt = helpDictionaries[lang.code]['seo.imageAlt'];
+    if (metaOne('property', 'og:image:alt') !== imageAlt) fail(file, 'og:image:alt diferente de seo.imageAlt');
+    if (metaOne('name', 'twitter:image:alt') !== imageAlt) fail(file, 'twitter:image:alt diferente de seo.imageAlt');
+
+    const ldBlocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+    if (ldBlocks.length !== 1) fail(file, `esperado 1 bloco JSON-LD, encontrado ${ldBlocks.length}`);
+    else {
+        let ld = null;
+        try { ld = JSON.parse(ldBlocks[0][1]); } catch (e) { fail(file, `JSON-LD inválido: ${e.message}`); }
+        if (ld) {
+            const wantType = base === '/' ? 'WebSite' : 'WebApplication';
+            if (ld['@context'] !== 'https://schema.org') fail(file, 'JSON-LD sem @context https://schema.org');
+            if (ld['@type'] !== wantType) fail(file, `JSON-LD @type é ${ld['@type']}, esperado ${wantType}`);
+            if (ld.url !== expected) fail(file, `JSON-LD url é ${ld.url}, esperado ${expected}`);
+            if (ld.description !== desc) fail(file, 'JSON-LD description diferente da meta description');
+            if (ld.inLanguage !== lang.tag) fail(file, `JSON-LD inLanguage é ${ld.inLanguage}, esperado ${lang.tag}`);
+            for (const forbidden of ['aggregateRating', 'review', 'rating']) {
+                if (forbidden in ld) fail(file, `JSON-LD com "${forbidden}": não existe avaliação real, não pode ser declarada`);
+            }
+            if (wantType === 'WebApplication') {
+                if (ld.name !== helpDictionaries[lang.code][`games.${base.split('/')[2]}.name`]) fail(file, 'JSON-LD name diferente do nome do jogo');
+                if (ld.offers?.price !== '0') fail(file, 'JSON-LD do jogo deveria declarar offers.price "0" (gratuito)');
+            }
+        }
+    }
+
     // hreflang: todas as versões, mais x-default, e cada uma apontando para a página correspondente
     const alternates = new Map();
     for (const m of html.matchAll(/<link\b[^>]*\srel\s*=\s*"alternate"[^>]*\shreflang\s*=\s*"[^"]*"[^>]*>/gi)) {

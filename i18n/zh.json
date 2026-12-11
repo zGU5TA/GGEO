@@ -9,7 +9,7 @@
   "theme.toLight": "切换到浅色主题",
   "theme.toDark": "切换到深色主题",
   "home.title": "GGEO — 免费地理游戏 | 玩转世界",
-  "home.description": "在线畅玩免费地理游戏。通过每日挑战和地理问答，测试你对世界国旗、国家和地图的了解。",
+  "home.description": "免费在线地理游戏：猜国旗、连接各国，还有每日挑战。支持中文、英语、葡萄牙语和西班牙语。",
   "home.heroText": "用地理小游戏测试你对国家、国旗和地图的了解，并发现新的地方。",
   "home.seeGames": "查看游戏",
   "footer.tagline": "GGEO — 玩转世界。",
@@ -36,7 +36,7 @@
   "continent.Africa": "非洲",
   "continent.Oceania": "大洋洲",
   "flag.title": "国旗问答 — 猜猜这是哪个国家 | GGEO",
-  "flag.description": "在线免费玩国旗问答！测试你对世界各国国旗的了解，识别国家，挑战每日和不限次数的地理游戏。",
+  "flag.description": "免费国旗游戏和问答：用 7 次机会猜出被遮住的国旗属于哪个国家。每日挑战、无限练习和 1 分钟冲刺模式。",
   "flag.subtitle": "[ 国旗猜谜游戏 ]",
   "settings.title": "设置",
   "settings.fontSize": "字体大小：",
@@ -78,7 +78,7 @@
   "flag.noCountries": "国家数量不足。",
   "flag.loadError": "无法加载国家列表，请刷新页面。",
   "rotas.pageTitle": "地理路线 — 连接各国 | GGEO",
-  "rotas.description": "用路线游戏测试你的世界地理知识。沿着陆地边界连接各个国家，通过互动地理挑战探索世界。",
+  "rotas.description": "免费地理游戏：途经相邻国家，在地图上连接两个国家。陆地边界和桥梁都算数。3 次提示，每日挑战和好友挑战。",
   "rotas.title": "路线",
   "rotas.loading": "正在加载地图和边界...",
   "rotas.loadError": "无法加载地图，请刷新页面。",
@@ -271,5 +271,6 @@
   "rotas.help.friend.desc": "通过链接分享一条路线，看看朋友能不能完成。",
   "rotas.help.faq.free.q": "路线是免费的吗？",
   "rotas.help.faq.count.q": "游戏里有多少个国家？",
-  "rotas.help.faq.count.a": "198 个。"
+  "rotas.help.faq.count.a": "198 个。",
+  "seo.imageAlt": "GGEO：标语“Play the World.”，旁边是由橙色方块组成的地球仪，并标有游戏名称 Flag 和 Rotas。"
 }

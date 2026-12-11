@@ -99,6 +99,7 @@ function seoBlock(page, lang) {
     const url = urlOf(page, lang);
     const title = textFor(lang, page.title);
     const description = textFor(lang, page.description);
+    const imageAlt = textFor(lang, 'seo.imageAlt');
     const defaultLang = LANGUAGES.find((l) => l.code === SITE_DEFAULT);
     const lines = [
         `<link rel="canonical" href="${url}">`,
@@ -114,12 +115,47 @@ function seoBlock(page, lang) {
         `<meta property="og:image" content="${OG_IMAGE}">`,
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
+        `<meta property="og:image:alt" content="${escapeAttr(imageAlt)}">`,
         '<meta name="twitter:card" content="summary_large_image">',
+        `<meta name="twitter:title" content="${escapeAttr(title)}">`,
+        `<meta name="twitter:description" content="${escapeAttr(description)}">`,
         `<meta name="twitter:image" content="${OG_IMAGE}">`,
+        `<meta name="twitter:image:alt" content="${escapeAttr(imageAlt)}">`,
     ];
     return '<!-- URL canônica, versões em outros idiomas e prévia ao compartilhar (gerados por tools/build.mjs).\n'
         + '         As URLs são sempre https://ggeo.io, sem www e sem index.html. -->\n    '
-        + lines.join('\n    ');
+        + lines.join('\n    ')
+        + '\n    <!-- Dados estruturados (schema.org): só o que a página realmente é; sem notas nem avaliações. -->\n    '
+        + `<script type="application/ld+json">${jsonLd(page, lang, url, description)}</script>`;
+}
+
+// Dados estruturados. Home: WebSite. Cada jogo: WebApplication (gratuito, roda no navegador).
+// Nada de aggregateRating/review (não existem) nem FAQPage/HowTo (o Google os reduziu em 2023).
+function jsonLd(page, lang, url, description) {
+    const data = page.id === 'home'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'GGEO',
+            url,
+            description,
+            inLanguage: lang.tag,
+        }
+        : {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: textFor(lang, `games.${page.id}.name`),
+            url,
+            description,
+            applicationCategory: 'GameApplication',
+            operatingSystem: 'Any',
+            browserRequirements: 'Requires JavaScript',
+            inLanguage: lang.tag,
+            isAccessibleForFree: true,
+            offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        };
+    // "<" vira \u003c para o JSON nunca fechar o <script> por acidente.
+    return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
 // Mesmo desenho de js/catalog.js (createCard). Se mudar um, mude o outro.

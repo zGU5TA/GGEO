@@ -9,7 +9,7 @@
   "theme.toLight": "Switch to light theme",
   "theme.toDark": "Switch to dark theme",
   "home.title": "GGEO — Free Geography Games | Play the World",
-  "home.description": "Play free geography games online. Test your knowledge of world flags, countries and maps with fun daily challenges and geography quizzes.",
+  "home.description": "Free geography games online: guess world flags, connect countries and play daily challenges. Available in English, Portuguese, Spanish and Chinese.",
   "home.heroText": "Geography games to test what you know about countries, flags and maps, and to discover new places.",
   "home.seeGames": "See games",
   "footer.tagline": "GGEO — Play the World.",
@@ -36,7 +36,7 @@
   "continent.Africa": "Africa",
   "continent.Oceania": "Oceania",
   "flag.title": "Flag Quiz — Guess the Country | GGEO",
-  "flag.description": "Play a free flag quiz online! Test your knowledge of world flags, identify countries and challenge yourself with daily and unlimited geography games.",
+  "flag.description": "Free flag game and quiz: guess the country from a hidden flag in 7 guesses. Daily challenge, unlimited practice and a 1-minute Rush mode.",
   "flag.subtitle": "[ Flag Guessing Game ]",
   "settings.title": "Settings",
   "settings.fontSize": "Font Size:",
@@ -78,7 +78,7 @@
   "flag.noCountries": "There aren't enough countries.",
   "flag.loadError": "Could not load the country list. Reload the page.",
   "rotas.pageTitle": "Geography Routes — Connect Countries | GGEO",
-  "rotas.description": "Test your world geography knowledge with a route-building game. Connect countries and explore the world through interactive geography challenges.",
+  "rotas.description": "Free geography game: connect two countries through their neighbors on the map. Land borders and bridges count. 3 hints, daily and friend challenges.",
   "rotas.title": "Routes",
   "rotas.loading": "Loading map and borders...",
   "rotas.loadError": "Could not load the map. Reload the page.",
@@ -271,5 +271,6 @@
   "rotas.help.friend.desc": "Share a route by link and see if your friend can solve it.",
   "rotas.help.faq.free.q": "Is Routes free?",
   "rotas.help.faq.count.q": "How many countries are in the game?",
-  "rotas.help.faq.count.a": "198."
+  "rotas.help.faq.count.a": "198.",
+  "seo.imageAlt": "GGEO: the slogan “Play the World.” beside a globe drawn with orange squares, with the names of the games Flag and Rotas."
 }
