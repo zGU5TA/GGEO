@@ -74,6 +74,7 @@ GGEO/
 │   ├── share.js            copiar o resultado para compartilhar (Flag e Rotas)
 │   ├── lang.js             lista de idiomas e idioma da URL (também lida pelo build)
 │   ├── lang-hint.js        sugestão discreta "Ver em português" (nunca redireciona)
+│   ├── help.js             abre e fecha a janela "Como jogar" dos jogos (<dialog>)
 │   ├── i18n.js             carrega os textos do JS e troca o idioma no lugar
 │   ├── country-names.js    nomes de países/capitais por idioma e validação das respostas
 │   ├── games.js            LISTA dos jogos do catálogo
@@ -181,7 +182,8 @@ próprio nome: **Português**, **English**, **Español**, **中文** (mandarim s
 
 1. Copie `i18n/en.json` para `i18n/<codigo>.json` e traduza os valores (não as chaves).
 2. Em `js/lang.js`, acrescente uma linha na lista `LANGUAGES`, com o prefixo da URL:
-   `{ code: 'zh', name: '中文', tag: 'zh-Hans', prefix: '/zh', hreflang: 'zh-Hans', ogLocale: 'zh_CN' }`.
+   `{ code: 'zh', name: '中文', tag: 'zh-Hans', prefix: '/zh', hreflang: 'zh-Hans', ogLocale: 'zh_CN', short: '中文' }`
+   (`short` é a sigla do seletor compacto dos jogos).
 3. Em `js/lang-hint.js`, acrescente o texto da sugestão do idioma (em `TEXT`).
 4. Em `data/countries.json`, acrescente o idioma em `capitals` de cada país (sem
    isso a dica mostra a capital em português) e, se quiser, apelidos em

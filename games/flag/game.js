@@ -503,6 +503,30 @@ function rushPick() {
 }
 let rushClock = null;
 
+// Enquanto a janela "Como jogar" (js/help.js) está aberta, o relógio do Rush fica parado:
+// guarda-se quanto tempo restava e, ao fechar, o fim é recalculado a partir de agora.
+let helpOpen = false;
+let rushPausedMs = null;   // null = relógio não pausado
+
+function pauseRush() {
+    if (!rush.active || !rush.started || rushClock === null || rushPausedMs !== null) return;
+    rushPausedMs = Math.max(0, rush.endsAt - Date.now());
+    clearInterval(rushClock);
+    rushClock = null;
+}
+
+function resumeRush() {
+    if (rushPausedMs === null) return;
+    if (rush.active && rush.started) {
+        rush.endsAt = Date.now() + rushPausedMs;
+        rushClock = setInterval(rushTick, 100);
+    }
+    rushPausedMs = null;
+}
+
+document.addEventListener('ggeo:help-open', () => { helpOpen = true; pauseRush(); });
+document.addEventListener('ggeo:help-close', () => { helpOpen = false; resumeRush(); });
+
 function startRush() {
     setPlayLayout('rush');
     rush.challenge = pendingChallenge;
@@ -527,6 +551,8 @@ function startRush() {
     recordSpan.textContent = records[`rush:${selectedContinent}`] || 0;
     timeLeft.textContent = RUSH_SECONDS;
     clearInterval(rushClock);
+    rushClock = null;
+    rushPausedMs = null;
     currentCountry = null;
     rushAdvance();
 }
@@ -542,8 +568,12 @@ function rushAdvance() {
             if (!rush.active) return;
             if (!rush.started) {
                 rush.started = true;
-                rush.endsAt = Date.now() + RUSH_SECONDS * 1000;
-                rushClock = setInterval(rushTick, 100);
+                if (helpOpen) {
+                    rushPausedMs = RUSH_SECONDS * 1000;   // a janela "Como jogar" abriu enquanto a bandeira carregava
+                } else {
+                    rush.endsAt = Date.now() + RUSH_SECONDS * 1000;
+                    rushClock = setInterval(rushTick, 100);
+                }
             }
             // pré-carrega a seguinte
             rush.next = rushPick();
@@ -594,6 +624,8 @@ function rushSkip() {
 
 function endRush() {
     clearInterval(rushClock);
+    rushClock = null;
+    rushPausedMs = null;
     rush.active = false;
     loadToken++;
     suggestions.close();

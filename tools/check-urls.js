@@ -97,6 +97,10 @@ const attr = (tag, name) => {
     return m ? m[1] : null;
 };
 
+// Textos de cada idioma e catálogo (para conferir a janela "Como jogar" de cada jogo).
+const helpDictionaries = Object.fromEntries(LANGUAGES.map((l) => [l.code, JSON.parse(read(`i18n/${l.code}.json`))]));
+const games = [...read('js/games.js').matchAll(/id:\s*'(\w+)'[\s\S]*?path:\s*'([^']*)'/g)].map((m) => ({ id: m[1], path: m[2] }));
+
 const englishKeys = new Set(Object.keys(JSON.parse(read('i18n/en.json'))));
 const seenTitles = new Map();
 const seenDescriptions = new Map();
@@ -199,6 +203,35 @@ for (const [pagePath, file] of pages) {
     }
     for (const m of html.matchAll(/\s(?:content|alt|title|aria-label|placeholder)="([^"]*)"/g)) {
         if (englishKeys.has(m[1].trim())) fail(file, `chave de tradução aparecendo em atributo: ${m[1]}`);
+    }
+
+    // Páginas de jogo: janela "Como jogar" (texto no HTML, no idioma da página), botão, sigla do idioma e descrição.
+    const gameId = (base.match(/^\/games\/(\w+)\/$/) || [])[1];
+    if (gameId) {
+        const strip = (fragment) => fragment.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const dialogs = [...html.matchAll(/<dialog\b[^>]*\sid="help-dialog"[^>]*>([\s\S]*?)<\/dialog>/g)];
+        if (dialogs.length !== 1) fail(file, `esperado 1 <dialog id="help-dialog">, encontrado ${dialogs.length}`);
+        else {
+            const dialog = dialogs[0][1];
+            const title = (dialog.match(/<h2\s+id="help-title"[^>]*>([^<]*)<\/h2>/) || [])[1];
+            const expectedTitle = helpDictionaries[lang.code][`${gameId}.help.title`];
+            if (title !== expectedTitle) fail(file, `título da janela "Como jogar" é "${title}", esperado "${expectedTitle}"`);
+            if (!/aria-labelledby="help-title"/.test(dialogs[0][0])) fail(file, 'o <dialog> precisa de aria-labelledby="help-title"');
+            if (strip(dialog).length < (lang.code === 'zh' ? 250 : 600)) fail(file, 'texto da janela "Como jogar" curto demais (esperado o texto completo no HTML)');
+            if ((dialog.match(/<h3\b/g) || []).length < 3) fail(file, 'a janela "Como jogar" deveria ter ao menos 3 subtítulos <h3>');
+            if (!/data-help-close/.test(dialog)) fail(file, 'janela "Como jogar" sem botão de fechar (data-help-close)');
+            const other = games.find((g) => g.id !== gameId);
+            if (other && !dialog.includes(`href="${lang.prefix}${other.path}"`)) fail(file, `janela "Como jogar" sem link para ${lang.prefix}${other.path}`);
+            if (!dialog.includes(`href="${lang.prefix}/"`)) fail(file, `janela "Como jogar" sem link para ${lang.prefix}/`);
+        }
+        const openers = (html.match(/<button\b[^>]*\sdata-help-open\b/g) || []).length;
+        if (openers !== 1) fail(file, `esperado 1 botão data-help-open, encontrado ${openers}`);
+        if (!/<script src="\/js\/help\.js" defer><\/script>/.test(html)) fail(file, 'falta <script src="/js/help.js" defer>');
+        const code = (html.match(/<span class="lang-code" data-lang-code[^>]*>([^<]*)<\/span>/) || [])[1];
+        if (code !== lang.short) fail(file, `sigla do idioma é "${code}", esperado "${lang.short}"`);
+        const desc = (html.match(/<p class="game-desc"[^>]*>([^<]*)<\/p>/) || [])[1];
+        if (!desc) fail(file, 'falta a descrição do jogo (<p class="game-desc">) sob o título');
+        else if (desc !== helpDictionaries[lang.code][`${gameId}.lede`]) fail(file, `descrição do jogo diferente de ${gameId}.lede`);
     }
 }
 

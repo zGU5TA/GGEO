@@ -44,22 +44,25 @@
     <script defer src="/js/vendor/d3.min.js"></script>
     <script type="module" src="/js/feedback.js"></script>
     <script type="module" src="/games/rotas/game.js"></script>
+    <noscript><style>.help-btn { display: none; } .help-dialog { display: block; position: static; width: auto; max-width: 40rem; max-height: none; margin: 1.5rem auto; }</style></noscript>
 </head>
 <body>
 
     <main class="container rotas">
-        <!-- BARRA DO TOPO: voltar, nome do jogo e descrição ao lado dos botões -->
+        <!-- BARRA DO TOPO: voltar, botões (Como jogar, idioma, tema, configurações), nome do jogo e descrição -->
+        <div class="topbar-wrap">
         <div class="topbar">
-            <div class="topbar-title">
-                <a class="back-platform" href="/zh/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
-                <h1 data-i18n="rotas.title">路线</h1>
-                <p class="subtitle" data-i18n="rotas.subtitle">[ 国家路线游戏 ]</p>
-            </div>
-        <div class="top-controls">
-            <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="语言"></select></div>
+            <a class="back-platform" href="/zh/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+            <div class="top-controls">
+                <button type="button" class="help-btn" data-help-open aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#help"/></svg><span data-i18n="help.open">玩法说明</span></button>
+                <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="语言"></select><span class="lang-code" data-lang-code aria-hidden="true">中文</span></div>
             <button class="icon-btn" id="theme-toggle" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button>
             <button class="icon-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-modal" data-i18n-attr="title:settings.title; aria-label:settings.title" title="设置" aria-label="设置"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#settings"/></svg></button>
-        </div>
+            </div>
+            <div class="topbar-title">
+                <h1 data-i18n="rotas.title">路线</h1>
+                <p class="game-desc" data-i18n="rotas.lede">免费地理游戏：途经相邻国家，连接两个国家。</p>
+            </div>
         </div>
 
         <!-- CONFIGURAÇÕES -->
@@ -72,6 +75,7 @@
                 <option value="xlarge" data-i18n="settings.font.xlarge">特大</option>
             </select>
             <label class="check-row"><input type="checkbox" data-sound-toggle checked> <span data-i18n="settings.sound">音效</span></label>
+        </div>
         </div>
 
         <div class="rotas-layout">
@@ -143,6 +147,39 @@
         <noscript><p class="noscript-note" data-i18n="noscript.game">此游戏需要 JavaScript 才能运行。请在浏览器中启用 JavaScript 后再玩。</p></noscript>
     </main>
 
+    <!-- JANELA "COMO JOGAR": o texto fica no HTML (para o Google e para quem está sem JavaScript); js/help.js só abre e fecha -->
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+        <div class="help-dialog__head">
+            <h2 id="help-title" data-i18n="rotas.help.title">路线玩法</h2>
+            <button class="icon-btn" type="button" data-help-close data-i18n-attr="aria-label:help.close; title:help.close" aria-label="关闭" title="关闭"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button>
+        </div>
+        <div class="help-dialog__body">
+            <p data-i18n="rotas.help.intro">路线是一个免费的地理游戏：给你两个国家，你要找出它们之间的路线，途经地图上相邻的国家。猜测次数有限。</p>
+            <h3 data-i18n="rotas.help.ruleTitle">边境规则</h3>
+            <p data-i18n="rotas.help.rule">只有能步行跨越的才算。陆地边界和桥梁算数（例如丹麦—瑞典），火车和渡轮不算（例如法国—英国）。</p>
+            <h3 data-i18n="rotas.help.guessesTitle">猜测与提示</h3>
+            <p data-i18n="rotas.help.guesses">每次猜测都会得到一种颜色：绿色（最短路线）、黄色（绕路）或灰色（未连通）。需要帮助时有 3 种提示：显示相邻国家、显示所有轮廓和显示首字。</p>
+            <h3 data-i18n="help.modes">游戏模式</h3>
+            <ul>
+                <li><strong data-i18n="rotas.help.daily.name">每日挑战</strong> <span data-i18n="rotas.help.daily.desc">每日一条路线，所有人相同。</span></li>
+                <li><strong data-i18n="rotas.help.practice.name">练习</strong> <span data-i18n="rotas.help.practice.desc">随机路线，不限回合。</span></li>
+                <li><strong data-i18n="rotas.help.friend.name">好友挑战</strong> <span data-i18n="rotas.help.friend.desc">通过链接分享一条路线，看看朋友能不能完成。</span></li>
+            </ul>
+            <h3 data-i18n="help.faq">常见问题</h3>
+            <dl>
+                <div><dt data-i18n="rotas.help.faq.free.q">路线是免费的吗？</dt><dd data-i18n="help.faq.free.a">是的，GGEO 的主要游戏都是免费的。</dd></div>
+                <div><dt data-i18n="help.faq.mobile.q">手机上能玩吗？</dt><dd data-i18n="help.faq.mobile.a">可以。GGEO 的游戏在电脑、平板和手机上都能玩。</dd></div>
+                <div><dt data-i18n="rotas.help.faq.count.q">游戏里有多少个国家？</dt><dd data-i18n="rotas.help.faq.count.a">198 个。</dd></div>
+            </dl>
+        </div>
+        <div class="help-dialog__foot">
+            <p><strong data-i18n="games.flag.name">Flag</strong> <span data-i18n="games.flag.description">看到国旗，在时间用完之前猜出它属于哪个国家。</span></p>
+            <a class="play" href="/zh/games/flag/" data-path="/games/flag/" data-i18n="help.play.flag">玩 Flag</a>
+            <a class="all" href="/zh/" data-path="/" data-i18n="help.allGames">查看 GGEO 的全部游戏</a>
+        </div>
+    </dialog>
+
+    <script src="/js/help.js" defer></script>
     <script src="/js/lang-hint.js" defer></script>
 </body>
 </html>

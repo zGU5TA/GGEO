@@ -44,22 +44,25 @@
     <script defer src="/js/vendor/d3.min.js"></script>
     <script type="module" src="/js/feedback.js"></script>
     <script type="module" src="/games/rotas/game.js"></script>
+    <noscript><style>.help-btn { display: none; } .help-dialog { display: block; position: static; width: auto; max-width: 40rem; max-height: none; margin: 1.5rem auto; }</style></noscript>
 </head>
 <body>
 
     <main class="container rotas">
-        <!-- BARRA DO TOPO: voltar, nome do jogo e descrição ao lado dos botões -->
+        <!-- BARRA DO TOPO: voltar, botões (Como jogar, idioma, tema, configurações), nome do jogo e descrição -->
+        <div class="topbar-wrap">
         <div class="topbar">
-            <div class="topbar-title">
-                <a class="back-platform" href="/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
-                <h1 data-i18n="rotas.title">Routes</h1>
-                <p class="subtitle" data-i18n="rotas.subtitle">[ Country Route Game ]</p>
-            </div>
-        <div class="top-controls">
-            <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="Language"></select></div>
+            <a class="back-platform" href="/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+            <div class="top-controls">
+                <button type="button" class="help-btn" data-help-open aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#help"/></svg><span data-i18n="help.open">How to play</span></button>
+                <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="Language"></select><span class="lang-code" data-lang-code aria-hidden="true">EN</span></div>
             <button class="icon-btn" id="theme-toggle" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button>
             <button class="icon-btn" id="settings-btn" aria-expanded="false" aria-controls="settings-modal" data-i18n-attr="title:settings.title; aria-label:settings.title" title="Settings" aria-label="Settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#settings"/></svg></button>
-        </div>
+            </div>
+            <div class="topbar-title">
+                <h1 data-i18n="rotas.title">Routes</h1>
+                <p class="game-desc" data-i18n="rotas.lede">Free geography game: connect two countries through their neighbors.</p>
+            </div>
         </div>
 
         <!-- CONFIGURAÇÕES -->
@@ -72,6 +75,7 @@
                 <option value="xlarge" data-i18n="settings.font.xlarge">Extra Large</option>
             </select>
             <label class="check-row"><input type="checkbox" data-sound-toggle checked> <span data-i18n="settings.sound">Sound effects</span></label>
+        </div>
         </div>
 
         <div class="rotas-layout">
@@ -143,6 +147,39 @@
         <noscript><p class="noscript-note" data-i18n="noscript.game">This game needs JavaScript to run. Turn on JavaScript in your browser to play.</p></noscript>
     </main>
 
+    <!-- JANELA "COMO JOGAR": o texto fica no HTML (para o Google e para quem está sem JavaScript); js/help.js só abre e fecha -->
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+        <div class="help-dialog__head">
+            <h2 id="help-title" data-i18n="rotas.help.title">How to play Routes</h2>
+            <button class="icon-btn" type="button" data-help-close data-i18n-attr="aria-label:help.close; title:help.close" aria-label="Close" title="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button>
+        </div>
+        <div class="help-dialog__body">
+            <p data-i18n="rotas.help.intro">Routes is a free geography game: you get two countries and have to find the path between them, passing through neighboring countries on the map. The number of guesses is limited.</p>
+            <h3 data-i18n="rotas.help.ruleTitle">The border rule</h3>
+            <p data-i18n="rotas.help.rule">Only what you can cross on foot counts. Land borders and bridges count (such as Denmark–Sweden); trains and ferries don't (such as France–United Kingdom).</p>
+            <h3 data-i18n="rotas.help.guessesTitle">Guesses and hints</h3>
+            <p data-i18n="rotas.help.guesses">Each guess gets a colour: green (ideal path), yellow (detour) or gray (disconnected). If you need help, there are 3 hints: show neighboring countries, show all outlines and show initials.</p>
+            <h3 data-i18n="help.modes">Game modes</h3>
+            <ul>
+                <li><strong data-i18n="rotas.help.daily.name">Daily challenge</strong> <span data-i18n="rotas.help.daily.desc">Today's route, the same for everyone.</span></li>
+                <li><strong data-i18n="rotas.help.practice.name">Practice</strong> <span data-i18n="rotas.help.practice.desc">Random routes, no limit on rounds.</span></li>
+                <li><strong data-i18n="rotas.help.friend.name">Friend's challenge</strong> <span data-i18n="rotas.help.friend.desc">Share a route by link and see if your friend can solve it.</span></li>
+            </ul>
+            <h3 data-i18n="help.faq">FAQ</h3>
+            <dl>
+                <div><dt data-i18n="rotas.help.faq.free.q">Is Routes free?</dt><dd data-i18n="help.faq.free.a">Yes. GGEO's main games are free.</dd></div>
+                <div><dt data-i18n="help.faq.mobile.q">Does it work on mobile?</dt><dd data-i18n="help.faq.mobile.a">Yes. GGEO games work on computers, tablets and phones.</dd></div>
+                <div><dt data-i18n="rotas.help.faq.count.q">How many countries are in the game?</dt><dd data-i18n="rotas.help.faq.count.a">198.</dd></div>
+            </dl>
+        </div>
+        <div class="help-dialog__foot">
+            <p><strong data-i18n="games.flag.name">Flag</strong> <span data-i18n="games.flag.description">See the flag and work out which country it belongs to before time runs out.</span></p>
+            <a class="play" href="/games/flag/" data-path="/games/flag/" data-i18n="help.play.flag">Play Flag</a>
+            <a class="all" href="/" data-path="/" data-i18n="help.allGames">See all GGEO games</a>
+        </div>
+    </dialog>
+
+    <script src="/js/help.js" defer></script>
     <script src="/js/lang-hint.js" defer></script>
 </body>
 </html>

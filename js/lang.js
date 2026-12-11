@@ -42,11 +42,12 @@
     // prefix:   começo da URL das páginas deste idioma ('' = raiz).
     // hreflang: valor usado nos <link rel="alternate" hreflang> e no sitemap.
     // ogLocale: valor de og:locale.
+    // short:    sigla mostrada no seletor compacto dos jogos (PT, EN, ES, 中文).
     var LANGUAGES = [
-        { code: 'pt', name: 'Português', tag: 'pt-BR',   prefix: '/pt', hreflang: 'pt',      ogLocale: 'pt_BR' },
-        { code: 'en', name: 'English',   tag: 'en',      prefix: '',    hreflang: 'en',      ogLocale: 'en_US' },
-        { code: 'es', name: 'Español',   tag: 'es',      prefix: '/es', hreflang: 'es',      ogLocale: 'es_ES' },
-        { code: 'zh', name: '中文',      tag: 'zh-Hans', prefix: '/zh', hreflang: 'zh-Hans', ogLocale: 'zh_CN' }
+        { code: 'pt', name: 'Português', tag: 'pt-BR',   prefix: '/pt', hreflang: 'pt',      ogLocale: 'pt_BR', short: 'PT' },
+        { code: 'en', name: 'English',   tag: 'en',      prefix: '',    hreflang: 'en',      ogLocale: 'en_US', short: 'EN' },
+        { code: 'es', name: 'Español',   tag: 'es',      prefix: '/es', hreflang: 'es',      ogLocale: 'es_ES', short: 'ES' },
+        { code: 'zh', name: '中文',      tag: 'zh-Hans', prefix: '/zh', hreflang: 'zh-Hans', ogLocale: 'zh_CN', short: '中文' }
     ];
 
     function find(code) {

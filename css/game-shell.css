@@ -99,8 +99,8 @@ body {
 .settings-modal {
     display: none;
     position: absolute;
-    top: 4.5rem;
-    right: 1rem;
+    top: 6.4rem;
+    right: 0;
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 0;
@@ -112,6 +112,11 @@ body {
 
 .settings-modal.active {
     display: block;
+}
+
+/* Topo largo: os botões ficam na primeira linha, então o menu sobe (ver .topbar-wrap) */
+@container (min-width: 26rem) {
+    .settings-modal { top: 3.25rem; }
 }
 
 .settings-modal label {
@@ -248,41 +253,169 @@ p.subtitle {
     accent-color: var(--accent);
 }
 
-/* ---------- Barra do topo (todos os jogos): voltar + nome + descrição | botões ---------- */
+/* ---------- Barra do topo (todos os jogos) ----------
+   Cartão largo (computador, tablet): linha 1 = "← GGEO" à esquerda e botões à direita
+   (Como jogar, idioma, tema, configurações); linha 2 = nome do jogo e descrição.
+   Cartão estreito (celular): voltar; botões (o "Como jogar" ocupa o espaço que sobra);
+   nome e descrição. A largura que vale é a do próprio topo (.topbar-wrap), não a da tela.
+   O container fica só neste envelope: container-type cria um "bloco de contenção" e, se
+   estivesse no .container, quebraria a pesquisa flutuante (position: fixed) do celular. */
+
+.topbar-wrap { container-type: inline-size; position: relative; }
 
 .topbar {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem; /* linha de 12px: o link de voltar (alvo de 44px) não invade os botões */
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
     margin-bottom: 1rem;
 }
 
-.topbar-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.15rem 1rem;
-    min-width: 0;
-    text-align: left;
+.topbar > .back-platform {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: -0.5rem 0 0;
 }
-
-.topbar-title h1 { margin: 0; font-size: 1.6em; }
-.topbar-title .back-platform { margin: -0.75rem 0; display: inline-flex; align-items: center; gap: 0.4rem; }
 .back-platform .brand-mark { width: 1.9em; height: 1.9em; }
-.topbar-title .subtitle { margin: 0; }
 
 .topbar .top-controls {
+    width: 100%;
+    max-width: 26rem;
     margin: 0;
     flex-wrap: nowrap;
-    margin-left: auto;
+    justify-content: stretch;
+    gap: 0.4rem;
 }
 
-/* Celular: botões em cima (como antes) e o título embaixo, centralizado */
-@media (max-width: 640px) {
-    .topbar .top-controls { order: -1; width: 100%; justify-content: flex-end; }
-    .topbar-title { width: 100%; justify-content: center; text-align: center; }
+.help-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    height: 2.75rem;
+    padding: 0 0.9rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border-control);
+    color: var(--fg);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.help-btn:hover { background: var(--border); }
+.help-btn .icon { width: 1.1rem; height: 1.1rem; flex: none; }
+.topbar .help-btn { flex: 1 1 0; min-width: 0; overflow: hidden; padding-inline: 0.75rem; }
+
+/* Seletor de idioma compacto: globo + sigla + seta. O <select> fica por cima, invisível,
+   para abrir a lista nativa (com os nomes por extenso) e continuar acessível. */
+.top-controls .lang-picker { position: relative; flex: 0 0 auto; gap: 0.4rem; padding-inline: 0.6rem 0.55rem; }
+.top-controls .lang-picker .lang-code { font-weight: 700; font-size: 0.85rem; pointer-events: none; }
+.top-controls .lang-picker::after {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+    margin-left: 0.1rem;
+    pointer-events: none;
+}
+.top-controls .lang-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; padding: 0; }
+.top-controls .icon-btn { flex: 0 0 auto; }
+
+.topbar-title { display: block; width: 100%; min-width: 0; text-align: left; margin-top: 0.4rem; }
+.topbar-title h1 { margin: 0; font-size: 1.6em; }
+.game-desc { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+
+/* Celulares estreitos: tudo precisa caber em uma linha, com o texto do "Como jogar" inteiro */
+@media (max-width: 400px) {
+    .topbar .help-btn { padding-inline: 0.4rem; gap: 0.3rem; }
+    .top-controls .lang-picker { padding-inline: 0.45rem 0.35rem; gap: 0.3rem; }
+    .top-controls .icon-btn { width: 2.5rem; }
+}
+@media (max-width: 340px) {
+    .topbar .help-btn .icon, .top-controls .lang-picker .lang-code { display: none; }
+}
+
+@container (min-width: 26rem) {
+    .topbar { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; }
+    .topbar > .back-platform { margin: 0; }
+    .topbar .top-controls { width: auto; max-width: none; margin-left: auto; }
+    .topbar .help-btn { flex: 0 0 auto; padding-inline: 0.9rem; }
+    .topbar-title { flex: 0 0 100%; margin-top: 0.25rem; }
+}
+
+/* Cartão bem largo (Rotas): nome e descrição na mesma linha, com um traço fino entre eles */
+@container (min-width: 40rem) {
+    .topbar-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 1rem; }
+    .game-desc { margin: 0; padding-left: 1rem; border-left: 1px solid var(--border-control); }
+}
+
+/* ---------- Janela "Como jogar" (<dialog>, aberta por js/help.js) ---------- */
+
+.help-dialog {
+    padding: 0;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--fg);
+    width: min(40rem, calc(100% - 1.5rem));
+    max-height: min(85dvh, 46rem);
+    text-align: left;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+.help-dialog[open] { display: flex; flex-direction: column; }
+.help-dialog::backdrop { background: rgb(0 0 0 / 0.65); }
+body:has(.help-dialog[open]) { overflow: hidden; }
+
+.help-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+}
+.help-dialog__head h2 { margin: 0; font-size: 1.25rem; }
+.help-dialog__body { padding: 1.25rem; overflow: auto; line-height: 1.6; }
+.help-dialog__body h3 {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    margin: 1.6rem 0 0.5rem;
+}
+.help-dialog__body p { margin: 0 0 0.75rem; }
+.help-dialog__body ul, .help-dialog__body dl { margin: 0; padding: 0; list-style: none; }
+.help-dialog__body li, .help-dialog__body dl > div { padding-block: 0.65rem; border-top: 1px solid var(--border); }
+.help-dialog__body li:last-child, .help-dialog__body dl > div:last-child { border-bottom: 1px solid var(--border); }
+.help-dialog__body li strong, .help-dialog__body dt { display: block; font-weight: 700; }
+.help-dialog__body li span, .help-dialog__body dd { color: var(--muted); margin: 0; }
+.help-dialog__note { margin-top: 0.75rem; }
+
+.help-dialog__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+}
+.help-dialog__foot p { margin: 0; flex: 1 1 12rem; font-size: 0.9rem; }
+.help-dialog__foot strong { display: block; }
+.help-dialog__foot span { color: var(--muted); }
+.help-dialog__foot a.play { display: inline-block; padding: 0.55rem 1rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+.help-dialog__foot a.all { color: var(--accent-ink); font-size: 0.9rem; }
+
+/* Celular: a janela sobe da borda de baixo */
+@media (max-width: 40rem) {
+    .help-dialog { margin: auto 0 0; width: 100%; max-width: 100%; max-height: 88dvh; border-inline: 0; border-bottom: 0; }
 }
 
 /* Celular estreito: cartão com menos "respiro" interno para sobrar espaço ao conteúdo */

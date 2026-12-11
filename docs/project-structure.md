@@ -115,6 +115,33 @@ outro: se dois jogos precisam da mesma coisa, ela sobe para `css/`, `js/` ou
 - O nome "Flag" e o slogan "Play the World" não são traduzidos de propósito.
 - O aviso para quem está sem JavaScript nas páginas de jogo (`noscript.game`) é traduzido; a home e o catálogo não precisam dele (são HTML completo).
 
+### Janela "Como jogar" e topo dos jogos (Etapa 2 de SEO)
+
+- Cada jogo tem, abaixo do título, uma frase curta e visível (`<jogo>.lede`) e um botão
+  **Como jogar** que abre uma janela (`<dialog id="help-dialog">`) com o texto completo:
+  como jogar, modos, dica/regras e perguntas frequentes, mais um link para o outro
+  jogo e para a home. O texto está **no HTML gerado** (chaves `<jogo>.help.*` e
+  `help.*` em `i18n/*.json`), então o Google e quem está sem JavaScript recebem o
+  conteúdo; sem JavaScript o botão some e a janela aparece aberta no fim da página.
+- `js/help.js` só abre (`showModal`) e fecha (botão ×, clique no fundo, Esc) e avisa o
+  jogo com os eventos `ggeo:help-open` / `ggeo:help-close`. O `<dialog>` nativo já
+  prende o foco, bloqueia o fundo e devolve o foco ao botão. A janela **nunca abre
+  sozinha**.
+- **Rush:** o relógio fica parado enquanto a janela está aberta (`pauseRush` /
+  `resumeRush` em `games/flag/game.js`; guarda o tempo restante e recalcula o fim ao
+  fechar; vale também se a janela abrir enquanto a primeira bandeira carrega).
+- Topo (`.topbar-wrap` > `.topbar`): com o topo largo, linha 1 = `← GGEO` à esquerda e
+  botões à direita (Como jogar, idioma, tema, configurações), linha 2 = nome do jogo e
+  descrição (na mesma linha se couber); no celular, 3 linhas. O layout responde à
+  largura do **topo** (container query em `.topbar-wrap`). Não coloque `container-type`
+  em `.container`: isso quebraria a pesquisa flutuante (`position: fixed`).
+- Seletor de idioma compacto: globo + sigla (`LANGUAGES[].short`, atualizada por
+  `i18n.js` e preenchida pelo build); o `<select>` fica por cima, invisível, e a lista
+  nativa continua com os nomes por extenso.
+- Para mudar o texto: edite `i18n/*.json` (as quatro línguas), rode
+  `node tools/build.mjs` e `node tools/check-urls.js` (que confere título, sigla, botão,
+  links e idioma da janela de cada jogo).
+
 ### Estrutura e fonte compartilhadas pelos jogos
 
 - `css/game-shell.css` guarda o que todo jogo tem igual: cartão central, botões

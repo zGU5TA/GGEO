@@ -22,6 +22,7 @@
  *   - <a href="/x/" data-localize>           -> href com o prefixo do idioma (/pt/x/)
  *                                               e data-path="/x/" para js/i18n.js;
  *   - <html lang>                            -> idioma da versão;
+ *   - <span data-lang-code>                  -> sigla do idioma (LANGUAGES[].short);
  *   - <!--@seo-->      canonical, hreflang, Open Graph e Twitter;
  *   - <!--@catalog-->  cartões dos jogos (a partir de js/games.js);
  *   - <!--@langnav-->  links de idioma do rodapé.
@@ -186,6 +187,10 @@ function render(page, lang, template) {
         if (!href.startsWith('/')) fail(`${page.template}: data-localize exige href que comece com "/" (achei ${href})`);
         return tag.replace(/\sdata-localize/, ` data-path="${href}"`).replace(/(\shref=)"[^"]*"/, `$1"${lang.prefix}${href}"`);
     });
+
+    // Sigla do idioma no seletor compacto dos jogos (PT, EN, ES, 中文): vem de LANGUAGES[].short.
+    if (!lang.short) fail(`js/lang.js: o idioma ${lang.code} não tem "short" (sigla do seletor)`);
+    html = html.replace(/(<span class="lang-code" data-lang-code[^>]*>)[^<]*(<\/span>)/g, (match, open, close) => open + escapeText(lang.short) + close);
 
     // Blocos gerados.
     const generated = {

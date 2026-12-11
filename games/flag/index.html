@@ -42,25 +42,29 @@
     <link rel="stylesheet" href="/css/main.css">
     <link rel="stylesheet" href="/css/game-shell.css">
     <link rel="stylesheet" href="/games/flag/style.css">
+    <noscript><style>.help-btn { display: none; } .help-dialog { display: block; position: static; width: auto; max-width: 40rem; max-height: none; margin: 1.5rem auto; }</style></noscript>
 </head>
 <body>
     <noscript><p class="noscript-note" data-i18n="noscript.game">This game needs JavaScript to run. Turn on JavaScript in your browser to play.</p></noscript>
 
     <div class="container">
-        <!-- BARRA DO TOPO: voltar e nome do jogo ao lado dos botões -->
+        <!-- BARRA DO TOPO: voltar, botões (Como jogar, idioma, tema, configurações), nome do jogo e descrição -->
+        <div class="topbar-wrap">
         <div class="topbar">
-            <div class="topbar-title">
-                <a class="back-platform" href="/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
-                <h1>Flag</h1>
-            </div>
-        <div class="top-controls">
-            <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="Language"></select></div>
+            <a class="back-platform" href="/" data-path="/">← <span class="brand-mark" aria-hidden="true"></span>GGEO</a>
+            <div class="top-controls">
+                <button type="button" class="help-btn" data-help-open aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#help"/></svg><span data-i18n="help.open">How to play</span></button>
+                <div class="lang-picker"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#globe"/></svg><select data-lang-select data-i18n-attr="aria-label:lang.label" aria-label="Language"></select><span class="lang-code" data-lang-code aria-hidden="true">EN</span></div>
             <button class="icon-btn" id="theme-toggle" data-theme-toggle><svg class="icon icon--moon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"/></svg><svg class="icon icon--sun" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"/></svg></button>
             <button class="icon-btn" id="settings-btn" data-i18n-attr="title:settings.title; aria-label:settings.title" title="Settings" aria-label="Settings"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#settings"/></svg></button>
-        </div>
+            </div>
+            <div class="topbar-title">
+                <h1>Flag</h1>
+                <p class="game-desc" data-i18n="flag.lede">Free flag quiz: find the country in 7 guesses.</p>
+            </div>
         </div>
 
-        <!-- MODAL DE CONFIGURAÇÕES -->
+        <!-- CONFIGURAÇÕES -->
         <div id="settings-modal" class="settings-modal">
             <label for="font-size-select" data-i18n="settings.fontSize">Font Size:</label>
             <select id="font-size-select" data-font-select>
@@ -70,6 +74,7 @@
                 <option value="xlarge" data-i18n="settings.font.xlarge">Extra Large</option>
             </select>
             <label class="check-row"><input type="checkbox" data-sound-toggle checked> <span data-i18n="settings.sound">Sound effects</span></label>
+        </div>
         </div>
 
         <!-- MENU INICIAL -->
@@ -161,8 +166,40 @@
         <p class="game-feedback"><a class="feedback-link" data-feedback data-i18n="feedback.link">Send feedback</a></p>
     </div>
 
+    <!-- JANELA "COMO JOGAR": o texto fica no HTML (para o Google e para quem está sem JavaScript); js/help.js só abre e fecha -->
+    <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-title">
+        <div class="help-dialog__head">
+            <h2 id="help-title" data-i18n="flag.help.title">How to play Flag</h2>
+            <button class="icon-btn" type="button" data-help-close data-i18n-attr="aria-label:help.close; title:help.close" aria-label="Close" title="Close"><svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"/></svg></button>
+        </div>
+        <div class="help-dialog__body">
+            <p data-i18n="flag.help.intro">Flag is a free flag quiz: a hidden flag appears and you try to work out which country it belongs to. In the daily challenge and Practice, each guess reveals the parts of the flag that share the same colour, and you get 7 guesses per flag.</p>
+            <h3 data-i18n="help.modes">Game modes</h3>
+            <ul>
+                <li><strong data-i18n="flag.help.daily.name">Daily challenge</strong> <span data-i18n="flag.help.daily.desc">One hidden flag per day, the same for everyone. The game keeps your daily streak.</span></li>
+                <li><strong data-i18n="flag.help.practice.name">Practice</strong> <span data-i18n="flag.help.practice.desc">Randomly picked flags, no limit on rounds. Choose a region and track your record.</span></li>
+                <li><strong data-i18n="flag.help.rush.name">Rush</strong> <span data-i18n="flag.help.rush.desc">How many flags can you get in 1 minute? A wrong answer or a skip doesn't end the game, but it doesn't score either. The clock stops while this window is open.</span></li>
+            </ul>
+            <p class="help-dialog__note" data-i18n="flag.help.unlock">Practice and Rush become available after you finish the daily challenge.</p>
+            <h3 data-i18n="flag.help.hintTitle">Hint</h3>
+            <p data-i18n="flag.help.hint">If you get stuck, the optional hint shows the country's capital, continent and approximate population.</p>
+            <h3 data-i18n="help.faq">FAQ</h3>
+            <dl>
+                <div><dt data-i18n="flag.help.faq.free.q">Is Flag free?</dt><dd data-i18n="help.faq.free.a">Yes. GGEO's main games are free.</dd></div>
+                <div><dt data-i18n="help.faq.mobile.q">Does it work on mobile?</dt><dd data-i18n="help.faq.mobile.a">Yes. GGEO games work on computers, tablets and phones.</dd></div>
+                <div><dt data-i18n="flag.help.faq.lang.q">Which language do I type the country name in?</dt><dd data-i18n="flag.help.faq.lang.a">In the language you're playing in: answers are only valid in the page's language. There are 199 countries.</dd></div>
+            </dl>
+        </div>
+        <div class="help-dialog__foot">
+            <p><strong data-i18n="games.rotas.name">Routes</strong> <span data-i18n="games.rotas.description">Find the path between two countries, passing through their neighbors on the map.</span></p>
+            <a class="play" href="/games/rotas/" data-path="/games/rotas/" data-i18n="help.play.rotas">Play Routes</a>
+            <a class="all" href="/" data-path="/" data-i18n="help.allGames">See all GGEO games</a>
+        </div>
+    </dialog>
+
     <script type="module" src="/js/feedback.js"></script>
     <script type="module" src="/games/flag/game.js"></script>
+    <script src="/js/help.js" defer></script>
     <script src="/js/lang-hint.js" defer></script>
 </body>
 </html>

@@ -148,6 +148,11 @@ function updateDocument() {
         }
         select.value = currentLang;
     }
+    // Seletor compacto dos jogos: a sigla (PT, EN...) acompanha o idioma atual.
+    const language = LANGUAGES.find(l => l.code === currentLang);
+    for (const label of document.querySelectorAll('[data-lang-code]')) {
+        label.textContent = (language && language.short) || currentLang.toUpperCase();
+    }
     updateThemeLabels();
 }
 
