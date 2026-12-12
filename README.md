@@ -190,6 +190,23 @@ próprio nome: **Português**, **English**, **Español**, **中文** (mandarim s
    `aliasesByLang`.
 5. Rode `node tools/build.mjs` e `node tools/check-urls.js`; envie os arquivos gerados.
 
+### Títulos, descrições e dados estruturados (SEO)
+
+Tudo vem dos arquivos de `i18n/` e é gravado nas páginas por `node tools/build.mjs`:
+
+- `home.title` / `flag.title` / `rotas.pageTitle`: título da aba e da prévia.
+- `home.description` / `flag.description` / `rotas.description`: descrição para o Google e para
+  prévias. Até **160 caracteres** (chinês: até 80), sem repetir entre páginas e só com o que o jogo
+  de fato faz. O verificador reprova descrições longas demais.
+- `seo.imageAlt`: texto alternativo da imagem de prévia (`og:image:alt` e `twitter:image:alt`).
+- `home.heroKicker`: linha pequena acima de "Play the World." (faz parte do `<h1>` da home, com um
+  " — " escondido só para leitores de tela).
+- JSON-LD: `WebSite` na home e `WebApplication` em cada jogo (gratuito, `offers.price` "0"). Não
+  existe nota nem avaliação, então **não** declaramos `aggregateRating` nem `review`; o verificador
+  barra isso. Não é esperado "resultado rico" no Google, o dado só descreve a página.
+
+Depois de editar: `node tools/build.mjs`, `node tools/check-urls.js` e faça commit das páginas geradas.
+
 ### Corrigir ou acrescentar países
 
 Edite `data/countries.json` (um país por linha). Campos: `name`, `code`

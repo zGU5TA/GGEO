@@ -123,6 +123,11 @@ for (const [pagePath, file] of pages) {
 
     const h1s = (html.match(/<h1\b/gi) || []).length;
     if (h1s !== 1) fail(file, `esperado 1 <h1>, encontrado ${h1s}`);
+    if (base === '/') {
+        const h1Text = ((html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+        const kicker = helpDictionaries[lang.code]['home.heroKicker'];
+        if (!kicker || !h1Text.includes(kicker)) fail(file, 'o <h1> da home deveria conter o termo de busca (home.heroKicker)');
+    }
 
     // idioma do HTML
     const htmlLang = (html.match(/<html\b[^>]*\slang="([^"]*)"/i) || [])[1];

@@ -210,6 +210,23 @@ main {
     letter-spacing: -0.02em;
 }
 
+.hero__kicker {
+    display: block;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: clamp(0.75rem, 1.6vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+:root[data-theme="light"] .hero__kicker {
+    /* O laranja puro tem contraste ~2,4:1 no bege; escurecido passa de 6:1 (texto pequeno). */
+    color: color-mix(in srgb, var(--accent) 55%, #000);
+}
+
 .hero p {
     max-width: 34rem;
     margin: 0 0 1.75rem;
