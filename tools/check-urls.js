@@ -97,6 +97,18 @@ const attr = (tag, name) => {
     return m ? m[1] : null;
 };
 
+// ---- _headers: arquivos do projeto (não são páginas do site) precisam de noindex -----------------
+{
+    const headers = fs.existsSync(path.join(ROOT, '_headers')) ? read('_headers') : '';
+    if (!headers) fail('_headers', 'não existe');
+    for (const entry of ['templates/*', 'docs/*', 'tools/*', 'README.md', 'wrangler.jsonc', 'i18n/*', 'data/*']) {
+        const block = headers.match(new RegExp(`^/${entry.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[ \\t]*\\n((?:[ \\t]+.*\\n?)+)`, 'm'));
+        if (!block || !/X-Robots-Tag:\s*noindex/i.test(block[1])) fail('_headers', `falta "X-Robots-Tag: noindex" para /${entry}`);
+    }
+    // Nada que seja página do site pode ter noindex por engano.
+    if (/^\/(?:\*|pt\/|es\/|zh\/|games\/)/m.test(headers)) fail('_headers', 'regra que atinge páginas do site (/*, /pt/, /es/, /zh/, /games/)');
+}
+
 // Textos de cada idioma e catálogo (para conferir a janela "Como jogar" de cada jogo).
 const helpDictionaries = Object.fromEntries(LANGUAGES.map((l) => [l.code, JSON.parse(read(`i18n/${l.code}.json`))]));
 const games = [...read('js/games.js').matchAll(/id:\s*'(\w+)'[\s\S]*?path:\s*'([^']*)'/g)].map((m) => ({ id: m[1], path: m[2] }));

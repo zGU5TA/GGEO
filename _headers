@@ -1,0 +1,19 @@
+# Cabeçalhos HTTP do Cloudflare (o arquivo em si não é servido).
+# Estas pastas e arquivos são do projeto (código-fonte, modelos e documentação), não páginas do site.
+# O Cloudflare Pages publica a pasta inteira e ignora o .assetsignore, então hoje eles ficam acessíveis
+# (ex.: https://ggeo.io/templates/home). "noindex" pede ao Google que nunca os coloque nos resultados.
+# Não bloqueamos no robots.txt de propósito: se o Google não puder abrir o endereço, não vê o "noindex".
+/templates/*
+  X-Robots-Tag: noindex
+/docs/*
+  X-Robots-Tag: noindex
+/tools/*
+  X-Robots-Tag: noindex
+/README.md
+  X-Robots-Tag: noindex
+/wrangler.jsonc
+  X-Robots-Tag: noindex
+/i18n/*
+  X-Robots-Tag: noindex
+/data/*
+  X-Robots-Tag: noindex

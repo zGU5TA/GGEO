@@ -214,6 +214,14 @@ nos `i18n/`). O `not_found_handling: "404-page"` do `wrangler.jsonc` faz endere�
 404 mais próxima (`/pt/xyz/` mostra `pt/404.html`) com status **404**. Sem isso o Cloudflare responde 200
 com a home (soft 404). As 404 têm `noindex`, não têm canonical e ficam fora do sitemap.
 
+### Arquivos do projeto no ar (`_headers`)
+
+O Cloudflare Pages publica a pasta inteira e ignora o `.assetsignore`, então `templates/`, `docs/`,
+`tools/`, `README.md`, `i18n/` e `data/` ficam acessíveis na internet. O arquivo `_headers` manda
+`X-Robots-Tag: noindex` nesses endereços para o Google não listá-los. Eles **não** entram no
+`robots.txt` de propósito: bloqueado, o Google não conseguiria ler o `noindex`. O `check-urls`
+confere que as regras existem e que nenhuma atinge as páginas do site.
+
 ### Corrigir ou acrescentar países
 
 Edite `data/countries.json` (um país por linha). Campos: `name`, `code`
