@@ -273,5 +273,10 @@
   "rotas.help.faq.free.q": "O Rotas é gratuito?",
   "rotas.help.faq.count.q": "Quantos países existem no jogo?",
   "rotas.help.faq.count.a": "198.",
-  "seo.imageAlt": "GGEO: o slogan “Play the World.” ao lado de um globo desenhado com quadradinhos laranja, com os nomes dos jogos Flag e Rotas."
+  "seo.imageAlt": "GGEO: o slogan “Play the World.” ao lado de um globo desenhado com quadradinhos laranja, com os nomes dos jogos Flag e Rotas.",
+  "notfound.title": "Página não encontrada | GGEO",
+  "notfound.heading": "Página não encontrada",
+  "notfound.text": "O endereço que você abriu não existe na GGEO. Ele pode ter sido digitado errado ou a página mudou de lugar.",
+  "notfound.home": "Voltar ao início",
+  "notfound.games": "Ou vá direto para um jogo:"
 }

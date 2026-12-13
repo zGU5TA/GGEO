@@ -101,6 +101,27 @@ const attr = (tag, name) => {
 const helpDictionaries = Object.fromEntries(LANGUAGES.map((l) => [l.code, JSON.parse(read(`i18n/${l.code}.json`))]));
 const games = [...read('js/games.js').matchAll(/id:\s*'(\w+)'[\s\S]*?path:\s*'([^']*)'/g)].map((m) => ({ id: m[1], path: m[2] }));
 
+// ---- Página 404 (uma por idioma): noindex, sem canonical/hreflang, links válidos ----------
+for (const lang of LANGUAGES) {
+    const file = `${lang.prefix.replace(/^\//, '')}${lang.prefix ? '/' : ''}404.html`;
+    if (!fs.existsSync(path.join(ROOT, file))) { fail(file, 'página 404 não existe'); continue; }
+    const html = read(file);
+    if (!/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) fail(file, 'a 404 precisa de <meta name="robots" content="noindex">');
+    if (/rel="canonical"|hreflang=/i.test(html)) fail(file, 'a 404 não deve ter canonical nem hreflang');
+    if (new RegExp(`<loc>${SITE}[^<]*404`).test(read('sitemap.xml'))) fail('sitemap.xml', 'a 404 não pode estar no sitemap');
+    const htmlLang404 = (html.match(/<html\b[^>]*\slang="([^"]*)"/i) || [])[1];
+    if (htmlLang404 !== lang.tag) fail(file, `<html lang="${htmlLang404}"> deveria ser "${lang.tag}"`);
+    const h1 = ((html.match(/<h1\b[^>]*>([^<]*)<\/h1>/i) || [])[1] || '').trim();
+    const dictionary = JSON.parse(read(`i18n/${lang.code}.json`));
+    if (h1 !== dictionary['notfound.heading']) fail(file, `h1 da 404 é "${h1}"`);
+    for (const m of html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)) {
+        const target = m[1];
+        if (!pages.has(target)) fail(file, `link da 404 para página que não existe: ${target}`);
+        else if (parsePath(target).lang.code !== lang.code) fail(file, `link da 404 leva para outro idioma: ${target}`);
+    }
+    if ((html.match(/<a\b[^>]*\shref="[^"]*\/games\//g) || []).length !== games.length) fail(file, 'a 404 deveria linkar todos os jogos');
+}
+
 const englishKeys = new Set(Object.keys(JSON.parse(read('i18n/en.json'))));
 const seenTitles = new Map();
 const seenDescriptions = new Map();

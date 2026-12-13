@@ -3,5 +3,10 @@
   // então não há build: a pasta raiz inteira é servida (menos o que está em .assetsignore).
   "name": "ggeo",
   "compatibility_date": "2026-11-15",
-  "assets": { "directory": "./" }
+  "assets": {
+    "directory": "./",
+    // Endereço que não existe devolve a 404.html mais próxima (/pt/x -> /pt/404.html) com status 404.
+    // Sem isto (e sem 404.html) o Cloudflare responde 200 com a home: o Google chama isso de "soft 404".
+    "not_found_handling": "404-page"
+  }
 }

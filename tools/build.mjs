@@ -271,6 +271,13 @@ for (const page of PAGES) {
     const template = read(page.template);
     for (const lang of LANGUAGES) outputs.set(fileOf(page, lang), render(page, lang, template));
 }
+// Página de erro 404, uma por idioma (o Cloudflare serve a mais próxima do endereço pedido:
+// /pt/qualquer-coisa mostra /pt/404.html). Fica fora do sitemap, sem canonical e com noindex.
+{
+    const errorPage = { id: 'notfound', template: 'templates/404.html' };
+    const template = read(errorPage.template);
+    for (const lang of LANGUAGES) outputs.set(`${lang.prefix}/404.html`.replace(/^\//, ''), render(errorPage, lang, template));
+}
 outputs.set('sitemap.xml', sitemap());
 
 let changed = 0;

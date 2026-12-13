@@ -207,6 +207,13 @@ Tudo vem dos arquivos de `i18n/` e é gravado nas páginas por `node tools/build
 
 Depois de editar: `node tools/build.mjs`, `node tools/check-urls.js` e faça commit das páginas geradas.
 
+### Página 404
+
+`templates/404.html` gera `404.html`, `pt/404.html`, `es/404.html` e `zh/404.html` (textos em `notfound.*`
+nos `i18n/`). O `not_found_handling: "404-page"` do `wrangler.jsonc` faz endereço inexistente devolver a
+404 mais próxima (`/pt/xyz/` mostra `pt/404.html`) com status **404**. Sem isso o Cloudflare responde 200
+com a home (soft 404). As 404 têm `noindex`, não têm canonical e ficam fora do sitemap.
+
 ### Corrigir ou acrescentar países
 
 Edite `data/countries.json` (um país por linha). Campos: `name`, `code`
